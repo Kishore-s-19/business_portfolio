@@ -1,0 +1,98 @@
+/* ==========================================================================
+   CUSTOM CURSOR STYLES
+   ========================================================================== */
+
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent-white);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  margin-top: -3px;
+  margin-left: -3px;
+  transition: opacity 0.2s ease, transform 0.05s linear;
+}
+
+.custom-cursor-dot.is-active {
+  opacity: 0.3;
+  transform: scale(0.6);
+}
+
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  z-index: calc(var(--z-cursor) - 1);
+  margin-top: -18px;
+  margin-left: -18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.3s var(--ease-editorial),
+              height 0.3s var(--ease-editorial),
+              margin 0.3s var(--ease-editorial),
+              background-color 0.3s var(--ease-editorial),
+              border-color 0.3s var(--ease-editorial),
+              opacity 0.2s ease;
+  backdrop-filter: blur(2px);
+}
+
+/* Hover state on regular interactive buttons/links */
+.custom-cursor-ring.variant-hover.is-active {
+  width: 52px;
+  height: 52px;
+  margin-top: -26px;
+  margin-left: -26px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Project Hover State (Enlarged Circular Badge with text) */
+.custom-cursor-ring.variant-project,
+.custom-cursor-ring.has-text {
+  width: 88px;
+  height: 88px;
+  margin-top: -44px;
+  margin-left: -44px;
+  background-color: var(--accent-white);
+  border-color: var(--accent-white);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.cursor-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--bg-primary);
+  text-transform: uppercase;
+  user-select: none;
+  animation: fadeIn 0.25s var(--ease-editorial);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Hide on mobile & touch devices */
+@media (hover: none) and (pointer: coarse) {
+  .custom-cursor-dot,
+  .custom-cursor-ring {
+    display: none !important;
+  }
+}

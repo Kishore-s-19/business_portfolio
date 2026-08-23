@@ -1,0 +1,128 @@
+/* ==========================================================================
+   CLIENT SCENARIO STYLES - CONVERSATIONAL CHAT FLOW
+   ========================================================================== */
+
+.client-scenario-section {
+  position: relative;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.scenario-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.scenario-disclaimer {
+  font-size: var(--text-micro);
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.scenario-title-group {
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.scenario-title {
+  font-size: var(--text-display-2);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.75rem;
+}
+
+.scenario-subtitle {
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+  max-width: 680px;
+  line-height: 1.6;
+}
+
+/* Dialogue Flow */
+.dialogue-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.dialogue-bubble {
+  display: flex;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--trans-normal);
+}
+
+.dialogue-bubble:hover {
+  border-color: var(--border-medium);
+}
+
+.bubble-client {
+  margin-right: auto;
+  max-width: 800px;
+}
+
+.bubble-developer {
+  margin-left: auto;
+  max-width: 800px;
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--border-medium);
+}
+
+.bubble-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatar-client {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.avatar-developer {
+  background: var(--accent-white);
+  color: var(--bg-primary);
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.bubble-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bubble-author {
+  font-size: var(--text-micro);
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+}
+
+.bubble-text {
+  font-size: var(--text-body);
+  color: var(--text-primary);
+  line-height: 1.65;
+}
+
+.dialogue-action-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.dialogue-now-btn {
+  padding: 1.1rem 2.25rem;
+}

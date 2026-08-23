@@ -1,0 +1,259 @@
+/* ==========================================================================
+   BRICE CLAIN EXACT CONTACT DRAWER STYLES (.contact_back / .contact)
+   ========================================================================== */
+
+.contact_back {
+  top: 0;
+  right: 0;
+  position: fixed;
+  z-index: 1000;
+  height: 100vh;
+  width: 100vw;
+  background-color: rgba(0, 0, 0, 0.406);
+  display: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.contact_back.cbactive {
+  display: block;
+  opacity: 1;
+  cursor: pointer;
+}
+
+.contact {
+  top: 0;
+  right: 0;
+  position: fixed;
+  background-color: var(--white);
+  height: 100vh;
+  width: 450px;
+  max-width: 90vw;
+  box-shadow: 5px 5px 40px 0px rgba(255, 0, 0, 0.101);
+  z-index: 1001;
+  margin-right: -100%;
+  transition: margin-right 500ms ease;
+  overflow-y: auto;
+  padding-bottom: 3rem;
+}
+
+.contact.cactive {
+  margin-right: 0;
+}
+
+.contact .retour {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin: 25px 20px;
+  gap: 10px;
+}
+
+.contact .retour img {
+  height: 28px;
+  transition: transform 200ms ease-in-out;
+}
+
+.contact .retour:hover img {
+  transform: translateX(-5px);
+}
+
+.contact .retour p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.contact .num {
+  margin: 3vh 5vh;
+  border-bottom: 1px solid gray;
+  margin-bottom: 4vh;
+  padding-bottom: 2vh;
+}
+
+.contact .num a:hover {
+  color: var(--lien);
+}
+
+.contact h2 {
+  color: gray;
+  font-size: 18px;
+  font-family: "Fira Sans", sans-serif;
+  margin-bottom: 10px;
+}
+
+.contact h3 {
+  width: fit-content;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-left: 0px;
+  color: #111111;
+  font-family: var(--font-main);
+  margin-bottom: 10px;
+}
+
+.contact form {
+  position: relative;
+}
+
+.contact .input_group {
+  margin: 2vh 5vh;
+}
+
+.contact input,
+.contact textarea {
+  font-size: 16px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--primary);
+  width: 100%;
+  box-sizing: border-box;
+  font-family: "Fira Sans", sans-serif;
+  background-color: #ffffff;
+}
+
+.contact textarea {
+  height: 110px;
+  resize: vertical;
+}
+
+.contact #err {
+  color: #FF2E00;
+  margin-left: 5vh;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.contact #succ {
+  color: green;
+  margin-left: 5vh;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.contact .cour {
+  color: black;
+  margin: 2px 5vh;
+  display: none;
+  opacity: 0;
+  transition: opacity 300ms;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: "Fira Sans", sans-serif;
+}
+
+.contact .cour.tactive {
+  opacity: 1;
+  display: block;
+}
+
+.contact input:focus,
+.contact textarea:focus {
+  outline: none;
+  border-bottom: 4px solid var(--primary);
+}
+
+.contact button[type=submit] {
+  background-color: var(--lien);
+  border: none;
+  color: var(--white);
+  padding: 14px 32px;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 18px;
+  font-weight: 700;
+  transition: all 200ms ease;
+  float: right;
+  margin-top: 10px;
+}
+
+.contact button[type=submit]:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 25px rgba(255, 88, 60, 0.35);
+}
+
+.contact .reseaux {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 5rem;
+  padding: 0 5vh;
+}
+
+.contact .reseaux img {
+  height: 28px;
+  transition: transform 150ms ease;
+}
+
+.contact .reseaux a:hover img {
+  transform: scale(1.25);
+}
+
+/* Fixed Boutontr Button from Screenshot */
+#boutontr {
+  position: fixed;
+  top: 5%;
+  right: 5%;
+  z-index: 999;
+  background-color: var(--primary);
+  border-radius: 5px;
+  padding: 8px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(255, 88, 60, 0.35);
+  transition: all 200ms ease-in-out;
+}
+
+#boutontr:hover {
+  background-color: #e04126;
+  transform: scale(1.04);
+}
+
+#boutontr.active {
+  top: 40%;
+  right: 8%;
+  transform: scale(1.2);
+}
+
+.boutontr-inner {
+  display: flex;
+  flex-direction: column;
+  color: #ffffff;
+  font-family: var(--font-main);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.boutontr-line1 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.4);
+  padding-bottom: 2px;
+  margin-bottom: 2px;
+}
+
+.boutontr-arrow {
+  font-size: 1.1rem;
+}
+
+.boutontr-line2 {
+  font-size: 0.92rem;
+}
+
+@media screen and (max-width: 1025px) {
+  .contact {
+    width: 100vw;
+    max-width: 100vw;
+  }
+  #boutontr {
+    top: auto;
+    bottom: 5%;
+    right: 5%;
+  }
+}

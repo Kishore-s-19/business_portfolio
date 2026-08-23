@@ -1,0 +1,83 @@
+/* ==========================================================================
+   BRICE CLAIN EXACT LOADER STYLES (KISHORE FLICKERING LOGO)
+   With #ff583c brand color
+   ========================================================================== */
+
+.brice-loader-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #F6F9F7;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: all;
+  transition: opacity 500ms ease, visibility 500ms ease;
+}
+
+.brice-loader-container.en {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-center-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Flickering / Blinking Animation */
+.chargement {
+  animation: clign 0.9s infinite ease-in-out;
+}
+
+@keyframes clign {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Logo and Square layout with #ff583c */
+.loader-logo-row {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.logo-square {
+  position: absolute;
+  top: -18px;
+  left: -22px;
+  width: 24px;
+  height: 24px;
+  background-color: #ff583c;
+  border-radius: 2px;
+}
+
+.logo-text {
+  font-family: var(--font-main);
+  font-size: clamp(3.2rem, 7vw, 5.2rem);
+  font-weight: 800;
+  color: #ff583c;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+@media (max-width: 640px) {
+  .logo-square {
+    top: -14px;
+    left: -16px;
+    width: 18px;
+    height: 18px;
+  }
+}

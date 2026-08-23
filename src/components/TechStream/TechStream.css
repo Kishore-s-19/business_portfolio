@@ -1,0 +1,66 @@
+/* ==========================================================================
+   TECH STREAM STYLES
+   ========================================================================== */
+
+.tech-stream-container {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  overflow: hidden;
+  padding: 2rem 0;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-top: clamp(4rem, 8vw, 7rem);
+}
+
+.tech-stream-label {
+  text-align: center;
+  font-size: var(--text-micro);
+  color: var(--text-muted);
+  letter-spacing: 0.18em;
+  margin-bottom: 1.25rem;
+}
+
+.tech-stream-track {
+  display: flex;
+  white-space: nowrap;
+  width: max-content;
+  animation: marqueeLeft 45s linear infinite;
+  will-change: transform;
+}
+
+.tech-stream-track:hover {
+  animation-play-state: paused;
+}
+
+.stream-content {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+}
+
+.tech-stream-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5rem;
+  font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-secondary);
+  transition: color var(--trans-fast);
+}
+
+.tech-stream-item:hover {
+  color: var(--accent-white);
+}
+
+.tech-dot {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}

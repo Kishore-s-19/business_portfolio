@@ -1,0 +1,339 @@
+/* ==========================================================================
+   BRICE CLAIN EXACT HERO STYLES (.sec1 / .s1content / .texts1)
+   Centered layout with down arrow animation
+   ========================================================================== */
+
+.sec1 {
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  margin-left: auto;
+  margin-right: 0;
+  width: var(--content);
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sec1 .back {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.s1content {
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 100;
+  font-style: normal;
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+  width: max-content;
+  max-width: 90%;
+}
+
+.orange {
+  content: "";
+  width: 80px;
+  height: 80px;
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  background: linear-gradient(135deg, #ffd3cb 0%, #ff8a75 50%, #ff583c 100%);
+  border-radius: 8px;
+  z-index: 1;
+  box-shadow: 0 4px 20px rgba(255, 88, 60, 0.25);
+}
+
+.texts1 {
+  border-radius: 5px;
+  padding: 30px;
+  line-height: 500%;
+  position: relative;
+  z-index: 3;
+  width: max-content;
+}
+
+.texts1::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  z-index: -5;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  filter: blur(30px);
+  background-color: white;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+}
+
+.texts1 .line1 h2::before,
+.texts1 .line2 h2::before {
+  content: "<";
+  color: gray;
+  font-weight: 400;
+  font-family: "Fira Sans", sans-serif;
+  margin-right: 4px;
+}
+
+.texts1 .line1 h2::after,
+.texts1 .line3 h2::after {
+  content: ">";
+  color: gray;
+  font-weight: 400;
+  font-family: "Fira Sans", sans-serif;
+  margin-left: 4px;
+}
+
+.texts1 .line3 h2 {
+  padding-left: 1.8rem;
+}
+
+.textcontain {
+  overflow: hidden;
+  display: grid;
+  position: relative;
+}
+
+.texts1 h2 {
+  margin: 0px;
+  font-weight: 300;
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  grid-row: 1;
+  grid-column: 1;
+  padding-right: 10px;
+  white-space: nowrap;
+  font-family: var(--font-main);
+  color: #000000;
+  letter-spacing: -0.02em;
+}
+
+.texts1 h2 img,
+.inline-hero-icon {
+  height: 1.2rem;
+  margin-left: -5px;
+  vertical-align: middle;
+  display: inline-block;
+}
+
+.texts1 p {
+  margin: 0%;
+  font-size: 1.5rem;
+  margin-right: 20px;
+  color: gray;
+  opacity: 0;
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 100;
+  min-width: 2rem;
+}
+
+.texts1 span {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.s1content h4 {
+  opacity: 0;
+  padding: 20px;
+  animation: 3s up 1s forwards;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: #111111;
+  font-family: "Sora", sans-serif;
+  text-align: center;
+  letter-spacing: 0;
+}
+
+@keyframes up {
+  85% {
+    opacity: 0;
+    margin-top: 15vh;
+  }
+  100% {
+    opacity: 1;
+    margin-top: 0.5rem;
+  }
+}
+
+/* Typing mask effect */
+.s1content .line .hide {
+  margin-top: 1%;
+  margin-left: auto;
+  margin-right: 0;
+  grid-row: 1;
+  grid-column: 1;
+  height: 90%;
+  width: 100%;
+  background-color: #ffffff;
+  animation: typing 1s forwards, blink 0.15s step-end infinite alternate, opt 1.5s forwards;
+  border-left: 0px solid black;
+  z-index: 10;
+}
+
+.s1content .line1 p {
+  opacity: 1;
+}
+
+.s1content .line2 .hide {
+  animation-delay: 1.5s;
+}
+
+.s1content .line2 p {
+  animation: opl 1.4s forwards;
+}
+
+.s1content .line3 .hide {
+  animation-delay: 3s;
+}
+
+.s1content .line3 p {
+  animation: opl 2.8s forwards;
+}
+
+@keyframes typing {
+  0% {
+    width: 100%;
+  }
+  30% {
+    width: 100%;
+  }
+  50% {
+    width: 30%;
+  }
+  100% {
+    width: 0%;
+  }
+}
+
+@keyframes opt {
+  01% {
+    opacity: 1;
+    border-left-width: 2px;
+  }
+  99% {
+    opacity: 1;
+    border-left-width: 2px;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+  100% {
+    border-color: transparent;
+  }
+}
+
+@keyframes opl {
+  99% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Learn more button with exact bouncing down arrow animation */
+.btnsec1 {
+  align-items: center;
+  position: absolute;
+  top: 90%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  border-radius: 5px;
+  padding: 10px 13px;
+  background-color: white;
+  z-index: 5;
+  transition: 200ms ease-in-out;
+  opacity: 0;
+  border: 0px solid var(--grey);
+  cursor: pointer;
+  animation: 2s up 1s forwards;
+  animation-delay: 3s;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.btnsec1:hover {
+  box-shadow: none;
+  padding: 5px;
+  transition: 200ms ease-in-out;
+  border: 0px solid var(--grey);
+}
+
+.btnsec1:hover > img {
+  animation-play-state: paused;
+  padding-bottom: 3px;
+}
+
+.btnsec1 p {
+  margin: 0;
+  margin-left: 10px;
+  white-space: nowrap;
+  font-size: 17px;
+  line-height: 5vh;
+  color: #000000;
+  font-family: "Sora", sans-serif;
+  font-weight: 500;
+}
+
+.btnsec1 img {
+  background-color: var(--lien);
+  height: 4vh;
+  padding: 0% 0.5vh 1vh 0.5vh;
+  border-radius: 5px;
+  margin-left: 20px;
+  aspect-ratio: 1.1;
+  transition: 200ms ease-in-out;
+  animation-timing-function: ease-in-out;
+  animation: animdown 0.7s infinite alternate;
+}
+
+@keyframes animdown {
+  0% {
+    transform: translate(0%, 20%);
+    padding-bottom: 2px;
+  }
+  50% {
+    padding-bottom: 1vh;
+    transform: translate(0%, 0%);
+  }
+  100% {
+    padding-bottom: 1vh;
+    transform: translate(0%, 0%);
+  }
+}
+
+@media screen and (max-width: 1025px) {
+  .sec1 {
+    width: 100%;
+  }
+  .texts1 h2 {
+    font-size: 2.2rem;
+  }
+  .texts1 {
+    line-height: 350%;
+    padding: 15px;
+  }
+  .s1content {
+    top: 50%;
+  }
+}

@@ -1,0 +1,285 @@
+/* ==========================================================================
+   CONTACT SECTION STYLES
+   ========================================================================== */
+
+.contact-section {
+  position: relative;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.contact-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.contact-meta {
+  font-size: var(--text-meta);
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+}
+
+.contact-hero-statement {
+  margin-bottom: clamp(3.5rem, 6vw, 6rem);
+}
+
+.contact-huge-title {
+  font-size: var(--text-display-1);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  font-weight: 900;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-line {
+  color: var(--text-secondary);
+}
+
+.contact-line-highlight {
+  color: var(--text-primary);
+  background: linear-gradient(135deg, #ffffff 40%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 2-Column Grid */
+.contact-interaction-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(3rem, 6vw, 5rem);
+  align-items: flex-start;
+}
+
+.contact-channels-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.contact-lead-text {
+  font-size: var(--text-body-lg);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 540px;
+}
+
+/* Direct Email Copy Card */
+.email-copy-card {
+  padding: 1.75rem 2rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all var(--trans-normal);
+}
+
+.email-copy-card:hover {
+  border-color: var(--border-medium);
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.email-card-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.email-card-label {
+  font-size: var(--text-micro);
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+}
+
+.email-card-address {
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.email-copy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-medium);
+  font-size: var(--text-micro);
+  color: var(--text-secondary);
+  transition: all var(--trans-fast);
+}
+
+.email-copy-card:hover .email-copy-badge {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  border-color: var(--text-primary);
+}
+
+.copied-icon {
+  color: var(--accent-emerald);
+}
+
+/* Socials List */
+.contact-socials-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.social-channel-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-meta);
+  color: var(--text-secondary);
+  letter-spacing: 0.1em;
+  transition: all var(--trans-fast);
+}
+
+.social-channel-item:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+/* Right Form Column */
+.contact-form-col {
+  padding: clamp(2rem, 3.5vw, 2.75rem);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.form-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.form-title {
+  font-size: var(--text-h3);
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.form-reply-time {
+  font-size: var(--text-micro);
+  color: var(--accent-emerald);
+  letter-spacing: 0.08em;
+}
+
+.contact-inquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-label {
+  font-size: var(--text-micro);
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  color: var(--text-primary);
+  font-size: var(--text-body-sm);
+  outline: none;
+  transition: border-color var(--trans-fast), background-color var(--trans-fast);
+}
+
+.form-select {
+  cursor: pointer;
+}
+
+.form-select option {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--border-highlight);
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.form-textarea {
+  resize: vertical;
+}
+
+.form-submit-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* Success Message */
+.form-success-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.success-icon {
+  color: var(--accent-emerald);
+  margin-bottom: 1rem;
+}
+
+.success-title {
+  font-size: var(--text-h2);
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.success-desc {
+  font-size: var(--text-body-sm);
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  max-width: 400px;
+}
+
+@media (max-width: 990px) {
+  .contact-interaction-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-socials-list {
+    grid-template-columns: 1fr;
+  }
+  .email-copy-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}

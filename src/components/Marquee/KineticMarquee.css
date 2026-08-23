@@ -1,0 +1,57 @@
+/* ==========================================================================
+   KINETIC MARQUEE STYLES
+   ========================================================================== */
+
+.kinetic-marquee-section {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  overflow: hidden;
+  padding: 1.75rem 0;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  user-select: none;
+}
+
+.kinetic-marquee-track {
+  display: flex;
+  white-space: nowrap;
+  width: max-content;
+  will-change: transform;
+}
+
+.track-forward {
+  animation: marqueeLeft 35s linear infinite;
+}
+
+.marquee-content {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  padding-right: 3rem;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3rem;
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+  transition: color var(--trans-fast);
+}
+
+.marquee-item:hover {
+  color: var(--text-primary);
+}
+
+.marquee-symbol {
+  font-size: 1rem;
+  color: var(--accent-white);
+  opacity: 0.5;
+}

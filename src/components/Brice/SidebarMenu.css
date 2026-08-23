@@ -1,0 +1,197 @@
+/* ==========================================================================
+   BRICE CLAIN EXACT SIDEBAR MENU STYLES (.menu / .men / .reseaux / #myBar)
+   Exact match to reference sidebar image
+   ========================================================================== */
+
+.menu {
+  width: calc((100vw / 12) * 2.5);
+  top: 0;
+  left: 0;
+  position: fixed;
+  height: 100vh;
+  background-color: #ffffff;
+  z-index: 100;
+  transition: 200ms ease-in-out;
+  box-shadow: 5px 0px 35px 0px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3vh 0 3.5vh 0;
+}
+
+/* Circular Portrait Avatar matching screenshot */
+#imgprofil {
+  width: calc((100vw / 12) * 1.85);
+  max-width: 175px;
+  min-width: 130px;
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 200ms ease-in-out;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+}
+
+#imgprofil:hover {
+  transform: scale(1.03);
+}
+
+/* Navigation list with clean vertical spacing */
+.men {
+  width: 80%;
+  max-width: 210px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: auto 0;
+}
+
+.men a {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  color: #000000;
+  border-radius: 5px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+  padding: 0 8px;
+}
+
+.men a img {
+  width: 32px;
+  height: 32px;
+  margin-right: 16px;
+  object-fit: contain;
+  transition: transform 150ms ease, filter 150ms ease;
+  filter: brightness(0); /* Solid black by default */
+}
+
+.men h5 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  color: #000000;
+  font-family: var(--font-main);
+  letter-spacing: -0.01em;
+}
+
+/* Active & Selected State matching reference screenshot */
+.men .active h5,
+.men .select h5 {
+  color: var(--lien);
+  background-color: #F6F9F7;
+  border-left: 2.5px solid var(--lien);
+  border-radius: 5px;
+  padding: 10px 18px;
+  text-align: left;
+  font-weight: 800;
+}
+
+/* Selected icon turns brand color (#ff583c) and scales slightly */
+.men .active img,
+.men .select img {
+  filter: invert(47%) sepia(89%) saturate(1786%) hue-rotate(334deg) brightness(101%) contrast(101%);
+  transform: scale(1.22);
+}
+
+.men a:hover img {
+  transform: scale(1.1);
+}
+
+/* Bottom Container: Language selector & Social icons */
+.sidebar-bottom-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  width: 100%;
+}
+
+/* Language toggle EN / FR */
+.lang {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lang a,
+.lang p {
+  padding: 0px;
+  margin: 0px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #888888;
+  font-family: var(--font-main);
+}
+
+.lang-slash {
+  color: #888888;
+}
+
+.lang .active,
+.lang a:hover {
+  font-weight: 800;
+  color: var(--lien);
+}
+
+/* 2x2 Social Icons Grid: pure black, clean spacing */
+.reseaux {
+  display: grid;
+  grid-template-columns: repeat(2, 38px);
+  gap: 12px 18px;
+  justify-content: center;
+  justify-items: center;
+  width: 100%;
+}
+
+.reseaux a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+}
+
+.reseaux img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  filter: brightness(0); /* Sharp solid black icons */
+  transition: transform 120ms ease;
+}
+
+.reseaux a:hover img {
+  transform: scale(1.25);
+}
+
+/* Progress bar */
+.progress-container {
+  height: 100vh;
+  width: 2px;
+  background: #f1f1f1;
+  position: fixed;
+  top: 0;
+  left: calc((100vw / 12) * 2.5);
+  z-index: 10;
+}
+
+.progress-bar {
+  height: 0;
+  background: var(--primary);
+  width: 2px;
+  transition: width 0.2s ease-out;
+}
+
+@media screen and (max-width: 1025px) {
+  .menu {
+    display: none;
+  }
+  .progress-container {
+    width: 100vw;
+    height: 3px;
+    top: 0;
+    left: 0;
+  }
+}

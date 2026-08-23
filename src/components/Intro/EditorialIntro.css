@@ -1,0 +1,87 @@
+/* ==========================================================================
+   EDITORIAL INTRO STYLES
+   ========================================================================== */
+
+.editorial-intro-section {
+  position: relative;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.intro-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(2rem, 4vw, 4rem);
+}
+
+.intro-badge {
+  font-size: var(--text-meta);
+  color: var(--text-muted);
+  letter-spacing: 0.14em;
+}
+
+.intro-statement-wrap {
+  margin-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+.intro-statement {
+  font-size: var(--text-display-1);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  max-width: 1200px;
+}
+
+.intro-word {
+  display: inline-block;
+  will-change: opacity, color;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+/* Value Pillars Grid */
+.intro-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.intro-pillar-card {
+  padding: clamp(2rem, 3vw, 2.5rem);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color var(--trans-normal), transform var(--trans-normal);
+}
+
+.intro-pillar-card:hover {
+  border-color: var(--border-medium);
+  transform: translateY(-4px);
+}
+
+.pillar-index {
+  font-size: var(--text-meta);
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+  margin-bottom: 1.5rem;
+}
+
+.pillar-title {
+  font-size: var(--text-h2);
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.pillar-desc {
+  font-size: var(--text-body-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .intro-pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}

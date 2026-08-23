@@ -1,0 +1,60 @@
+/* ==========================================================================
+   BRICE CLAIN EXACT DESIGN SYSTEM TOKENS & VARIABLES
+   With #ff583c brand color replacing navy
+   ========================================================================== */
+
+:root {
+  /* Color Palette */
+  --primary: #ff583c;
+  --lien: #ff583c;
+  --orange: #ff583c;
+  --orange-light: #ffebe8;
+  --white: #F6F9F7;
+  --bg-pure: #ffffff;
+  --bg-surface: #F6F9F7;
+  --bg-card: #ffffff;
+  --grey: #c3c3c3;
+  --border-light: #e5e7eb;
+  --border-active: #ff583c;
+
+  /* Typography */
+  --font-main: "Sora", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Fira Sans", -apple-system, BlinkMacSystemFont, monospace;
+  --font-sans: "Sora", sans-serif;
+
+  /* Typography Scale */
+  --text-hero: clamp(2.4rem, 5.5vw, 4.8rem);
+  --text-display: clamp(2rem, 4vw, 3.5rem);
+  --text-h1: clamp(1.8rem, 3vw, 2.6rem);
+  --text-h2: clamp(1.4rem, 2.2vw, 2rem);
+  --text-h3: clamp(1.15rem, 1.6vw, 1.45rem);
+  --text-body: clamp(0.95rem, 1.1vw, 1.12rem);
+  --text-body-sm: 0.92rem;
+  --text-meta: 0.82rem;
+  --text-micro: 0.72rem;
+
+  /* Layout Spacing Grid */
+  --content: calc((100vw / 12) * 9.5);
+  --menu-width: calc((100vw / 12) * 2.5);
+  --small: calc((100vw / 12) * 0.5);
+  --mid: calc(100vw / 12);
+  --big: calc((100vw / 12) * 2);
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --trans-fast: 150ms ease-in-out;
+  --trans-normal: 300ms ease-in-out;
+  --trans-smooth: 500ms ease;
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Shadows */
+  --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.04);
+  --shadow-card: 5px 5px 40px 0px rgba(255, 88, 60, 0.1);
+  --shadow-drawer: -10px 0 50px rgba(0, 0, 0, 0.15);
+}

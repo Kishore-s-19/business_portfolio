@@ -1,0 +1,136 @@
+/* ==========================================================================
+   BRICE CLAIN EXACT ABOUT SECTION STYLES (.sec6 / .comp / .cdes / .cdev)
+   ========================================================================== */
+
+.sec6 {
+  height: fit-content;
+  width: var(--content);
+  margin-left: auto;
+  padding-top: var(--small);
+  margin-right: 0;
+  background-color: #ffffff;
+  padding-bottom: 3rem;
+}
+
+.sec6 h1 {
+  font-size: clamp(2.4rem, 4vw, 48px);
+  margin-bottom: 0;
+  margin-top: 0;
+  font-weight: 800;
+  color: #111111;
+  font-family: var(--font-main);
+  letter-spacing: -0.03em;
+}
+
+.sec6 h3 {
+  margin-top: 5px;
+  font-size: 1.3rem;
+  color: #666666;
+  font-family: "Fira Sans", sans-serif;
+}
+
+.sec6 h5 {
+  margin-top: 4vh;
+  font-size: clamp(1.2rem, 1.8vw, 32px);
+  font-weight: 400;
+  color: #111111;
+  line-height: 1.4;
+}
+
+.sec6 a {
+  margin-top: 3vh;
+  text-decoration: underline;
+  color: #111111;
+  font-weight: 600;
+  display: inline-block;
+  transition: color 200ms ease;
+}
+
+.sec6 a:hover {
+  color: var(--lien);
+}
+
+.sec6 .txt {
+  padding: var(--small);
+  padding-top: 0;
+  width: 70%;
+  max-width: 850px;
+}
+
+.sec6 .txt p,
+.sec6 .txt a {
+  font-size: clamp(1rem, 1.3vw, 20px);
+  color: #444444;
+  line-height: 1.7;
+}
+
+.sec6 .comp {
+  display: flex;
+  margin-left: var(--small);
+  margin-bottom: var(--small);
+  margin-top: 3rem;
+  gap: 4rem;
+}
+
+.sec6 .cdev {
+  margin-left: 0;
+}
+
+.sec6 h4 {
+  margin: 0px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #111111;
+  margin-bottom: 1rem;
+}
+
+.sec6 .citem {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.sec6 img {
+  height: 5vh;
+  min-height: 35px;
+  transition: transform 200ms ease;
+}
+
+.sec6 img:hover {
+  transform: scale(1.15);
+}
+
+.bottom {
+  text-align: center;
+  padding: 30px 10px 10px 10px;
+  border-top: 1px solid #eeeeee;
+  margin-top: 4rem;
+}
+
+.bottom div {
+  font-size: 15px;
+  color: #888888;
+  font-family: "Fira Sans", sans-serif;
+}
+
+.bottom a {
+  margin-top: 0;
+  color: #888888;
+  text-decoration: none;
+}
+
+.bottom a:hover {
+  color: var(--lien);
+  text-decoration: underline;
+}
+
+@media screen and (max-width: 1025px) {
+  .sec6 .txt {
+    width: 90vw;
+  }
+  .sec6 .comp {
+    flex-direction: column;
+    gap: 2rem;
+  }
+}

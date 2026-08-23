@@ -1,0 +1,373 @@
+/* ==========================================================================
+   BRICE CLAIN EXACT GLOBAL STYLESHEET RECREATION
+   With #ff583c color theme
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  height: 100%;
+  margin: 0px;
+  padding: 0px;
+  font-family: "Sora", sans-serif;
+  font-weight: 300;
+  font-optical-sizing: auto;
+  background-color: #ffffff;
+  background-size: 100%;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  color: #000000;
+}
+
+:root {
+  --lien: #ff583c;
+  --primary: #ff583c;
+  --white: #F6F9F7;
+  --grey: #c3c3c3;
+  --orange: #ff583c;
+  --content: calc((100vw / 12) * 9.5);
+  --menu-width: calc((100vw / 12) * 2.5);
+  --small: calc((100vw / 12) * 0.5);
+  --mid: calc(100vw / 12);
+  --big: calc((100vw / 12) * 2);
+
+  /* Fonts */
+  --font-main: "Sora", sans-serif;
+  --font-mono: "Fira Sans", sans-serif;
+
+  /* Transitions */
+  --trans-fast: 200ms ease-in-out;
+  --trans-normal: 300ms ease-in-out;
+  --trans-smooth: 500ms ease;
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Shadows */
+  --shadow-card: 5px 5px 40px 0px rgba(255, 88, 60, 0.12);
+  --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+/* Scrollbar matching reference */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 0px;
+  animation: 300ms ease-in-out;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  animation: 300ms ease-in-out;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--grey);
+  animation: 300ms ease-in-out;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  transition: 500ms ease-in-out;
+  background: var(--lien);
+}
+
+/* Typography elements */
+h5 {
+  font-size: 1.3rem;
+  margin: 0%;
+}
+
+h4 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-weight: 500;
+}
+
+a {
+  text-decoration: none;
+  color: black;
+}
+
+p {
+  font-family: var(--font-main);
+  line-height: 1.65;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Layout Architecture */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  width: 100%;
+}
+
+.main-content,
+.content {
+  margin-left: auto;
+  margin-right: 0;
+  width: var(--content);
+  min-height: 100vh;
+  position: relative;
+  transition: width var(--trans-normal);
+}
+
+.section-wrapper {
+  position: relative;
+  border-bottom: 1px solid #eeeeee;
+}
+
+/* ==========================================================================
+   WORK WITH ME BUTTON (#boutontr) — #ff583c BRAND COLOR
+   ========================================================================== */
+#boutontr {
+  z-index: 100;
+  position: fixed;
+  top: 5%;
+  right: 5%;
+  background-color: var(--lien);
+  border-radius: 5px;
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 88, 60, 0.3);
+  transition: 200ms ease-in-out;
+  text-decoration: none;
+}
+
+#boutontr:hover {
+  background-color: #e04126;
+  box-shadow: 0 6px 20px rgba(255, 88, 60, 0.45);
+}
+
+#boutontr h4 {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin: 0;
+  line-height: 1.2;
+  font-family: var(--font-main);
+  text-align: left;
+}
+
+#boutontr .ar {
+  display: flex;
+  align-items: center;
+  width: 20px;
+  margin-left: 10px;
+  overflow: hidden;
+}
+
+#boutontr .ar img {
+  width: 300px;
+  margin-left: -280px;
+  transition: 150ms ease-in-out;
+  filter: brightness(0) invert(1);
+}
+
+#boutontr:hover .ar img {
+  margin-left: -260px;
+}
+
+#boutontr.active {
+  top: 40%;
+  right: 10%;
+  transform: scale(1.3);
+  transition: 200ms ease-in-out;
+}
+
+/* ==========================================================================
+   COOKIE MANAGER BUTTON (.cookie-manager-btn)
+   ========================================================================== */
+.cookie-manager-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: transparent;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  z-index: 95;
+  transition: transform 200ms ease;
+}
+
+.cookie-manager-btn:hover {
+  transform: scale(1.15) rotate(15deg);
+}
+
+.cookie-manager-btn img {
+  width: 30px;
+  height: 30px;
+}
+
+/* ==========================================================================
+   COOKIE POPUP (.cookie-popup)
+   ========================================================================== */
+.cookie-popup {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 340px;
+  max-width: calc(100vw - 40px);
+  background: #ffffff;
+  box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  padding: 16px;
+  z-index: 800;
+  border: 1px solid #eef0ee;
+  animation: slideUpCookie 0.25s ease-out forwards;
+}
+
+@keyframes slideUpCookie {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cookie-popup h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #111111;
+  font-family: var(--font-main);
+}
+
+.cookie-popup p {
+  font-size: 12.5px;
+  margin: 8px 0 14px 0;
+  line-height: 1.45;
+  color: #444444;
+  font-family: var(--font-main);
+}
+
+.cookie-popup .cookie-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cookie-popup button {
+  padding: 7px 16px;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  font-family: var(--font-main);
+  transition: all 150ms ease;
+}
+
+.cookie-popup button.accept {
+  background-color: var(--lien);
+  color: white;
+  font-weight: 600;
+  flex: 1;
+  text-align: center;
+}
+
+.cookie-popup button.decline {
+  background-color: #e5e7eb;
+  color: #222222;
+  font-weight: 500;
+}
+
+.cookie-popup button:hover {
+  filter: brightness(0.85);
+}
+
+/* Gradient animations matching brand */
+.fade {
+  background: linear-gradient(137deg, #ffffff, #ffd7d0, #ff583c, #ffffff);
+  background-size: 240% 240%;
+  animation: gradient-animation 5s ease infinite;
+}
+
+.fade2 {
+  background: linear-gradient(137deg, #ffffff, #ffd7d0, #ff583c, #d93d23);
+  background-size: 240% 240%;
+  animation: gradient-animation 5s ease infinite;
+}
+
+@keyframes gradient-animation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.backbottom::before {
+  content: "";
+  height: 20vh;
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(137deg, #ffffff, #ffffff, #ffebe8, #ffffff);
+  background-size: 240% 240%;
+  animation: gradient-animation 5s ease infinite;
+}
+
+.backbottom::after {
+  content: "";
+  width: 100%;
+  height: 20vh;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(180deg, #ffffff, #ffffff00);
+  background-size: 100%;
+}
+
+/* Tablet & Mobile Breakpoints */
+@media screen and (max-width: 1025px) {
+  :root {
+    --content: 100%;
+    --small: calc((100vw / 12) * 0.5);
+    --mid: calc(100vw / 12);
+    --big: calc((100vw / 12) * 2);
+  }
+
+  .main-content,
+  .content {
+    width: 100vw;
+    margin-left: 0;
+  }
+
+  #boutontr {
+    top: 2%;
+    right: 3%;
+    padding: 6px 16px;
+  }
+}

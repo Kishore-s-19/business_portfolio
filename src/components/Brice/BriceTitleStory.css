@@ -1,0 +1,286 @@
+/* ==========================================================================
+   BRICE CLAIN EXACT PINNED CHAPTER TITLE STYLES (.title)
+   Positioned top-left of the content section
+   ========================================================================== */
+
+.title {
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 100;
+  font-style: normal;
+  top: 5vh;
+  margin-left: calc((100vw/12)*3);
+  margin-top: 10vh;
+  margin-bottom: 10vh;
+  width: fit-content;
+  left: var(--small);
+  display: grid;
+  z-index: 50;
+  position: sticky;
+  border-radius: 5px;
+}
+
+.title .line3,
+.title .line4,
+.title .line5,
+.title .line6,
+.title .line7,
+.title .line8,
+.title .line9,
+.title .line10 {
+  display: none;
+}
+
+.texttitle {
+  border-radius: 5px;
+  padding: 10px 20px;
+  line-height: 200%;
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+}
+
+.texttitle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  z-index: -5;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  filter: blur(10px);
+  background-color: white;
+}
+
+.texttitle h5 {
+  margin: 0px;
+  font-size: 1.6rem;
+  grid-row: 1;
+  grid-column: 1;
+  padding-right: 10px;
+  font-weight: 500;
+  color: #111111;
+  white-space: nowrap;
+  font-family: var(--font-main);
+}
+
+.texttitle p {
+  margin: 0%;
+  font-size: 1.6rem;
+  margin-right: 15px;
+  color: #888888;
+  opacity: 0;
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 300;
+}
+
+.texttitle span {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.title .orange {
+  z-index: -10;
+  width: 65px;
+  height: 65px;
+  margin-left: -20px;
+  margin-top: -20px;
+  background: linear-gradient(135deg, #ffd3cb 0%, #ff8a75 50%, #ff583c 100%);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(255, 88, 60, 0.25);
+}
+
+/* Title State 1 (Lines 1 & 2) */
+.title1 .line1,
+.title1 .line2 {
+  display: flex;
+}
+
+.title1 .line1 .hide,
+.title1 .line2 .hide {
+  margin-top: 1%;
+  margin-left: auto;
+  margin-right: 0;
+  grid-row: 1;
+  grid-column: 1;
+  height: 80%;
+  width: 100%;
+  background-color: #ffffff;
+  animation: typing2 0.4s forwards, blink 0.15s step-end infinite alternate, opt 0.5s forwards;
+  border-left: 0px solid black;
+}
+
+.title1 .line1 p { opacity: 1; }
+.title1 .line1 .hide { animation-delay: 0.3s; }
+.title1 .line2 .hide { animation-delay: 0.8s; }
+.title1 .line2 p { animation: opl 0.7s forwards; }
+
+.title1 .line3,
+.title1 .line4,
+.title1 .line5,
+.title1 .line6,
+.title1 .line7,
+.title1 .line8,
+.title1 .line9,
+.title1 .line10 {
+  display: none;
+}
+
+/* Title State 2 (Lines 3 & 4) */
+.title2 .line1,
+.title2 .line2,
+.title2 .line5,
+.title2 .line6,
+.title2 .line7,
+.title2 .line8,
+.title2 .line9,
+.title2 .line10 {
+  display: none;
+}
+
+.title2 .line3,
+.title2 .line4 {
+  display: flex;
+}
+
+.title2 .line3 .hide,
+.title2 .line4 .hide {
+  margin-top: 1%;
+  margin-left: auto;
+  margin-right: 0;
+  grid-row: 1;
+  grid-column: 1;
+  height: 80%;
+  width: 100%;
+  background-color: #ffffff;
+  animation: typing2 0.4s forwards, blink 0.15s step-end infinite alternate, opt 0.5s forwards;
+  border-left: 0px solid black;
+}
+
+.title2 .line3 p { opacity: 1; }
+.title2 .line3 .hide { animation-delay: 0.3s; }
+.title2 .line4 .hide { animation-delay: 0.8s; }
+.title2 .line4 p { animation: opl 0.7s forwards; }
+
+/* Title State 3 (Lines 5 & 6) */
+.title3 .line1,
+.title3 .line2,
+.title3 .line3,
+.title3 .line4,
+.title3 .line7,
+.title3 .line8,
+.title3 .line9,
+.title3 .line10 {
+  display: none;
+}
+
+.title3 .line5,
+.title3 .line6 {
+  display: flex;
+}
+
+.title3 .line5 .hide,
+.title3 .line6 .hide {
+  margin-top: 1%;
+  margin-left: auto;
+  margin-right: 0;
+  grid-row: 1;
+  grid-column: 1;
+  height: 85%;
+  width: 100%;
+  background-color: #ffffff;
+  animation: typing2 0.4s forwards, blink 0.15s step-end infinite alternate, opt 0.5s forwards;
+  border-left: 0px solid black;
+}
+
+.title3 .line5 p { opacity: 1; }
+.title3 .line5 .hide { animation-delay: 0.3s; }
+.title3 .line6 .hide { animation-delay: 0.8s; }
+.title3 .line6 p { animation: opl 0.7s forwards; }
+
+/* Title State 4 (Lines 7 & 8) */
+.title4 .line1,
+.title4 .line2,
+.title4 .line3,
+.title4 .line4,
+.title4 .line5,
+.title4 .line6,
+.title4 .line9,
+.title4 .line10 {
+  display: none;
+}
+
+.title4 .line7,
+.title4 .line8 {
+  display: flex;
+}
+
+.title4 .line7 .hide,
+.title4 .line8 .hide {
+  margin-top: 1%;
+  margin-left: auto;
+  margin-right: 0;
+  grid-row: 1;
+  grid-column: 1;
+  height: 85%;
+  width: 100%;
+  background-color: #ffffff;
+  animation: typing2 0.4s forwards, blink 0.15s step-end infinite alternate, opt 0.5s forwards;
+  border-left: 0px solid black;
+}
+
+.title4 .line7 p { opacity: 1; }
+.title4 .line7 .hide { animation-delay: 0.3s; }
+.title4 .line8 .hide { animation-delay: 0.8s; }
+.title4 .line8 p { animation: opl 0.7s forwards; }
+
+/* Title State 5 (Lines 9 & 10) */
+.title5 .line1,
+.title5 .line2,
+.title5 .line3,
+.title5 .line4,
+.title5 .line5,
+.title5 .line6,
+.title5 .line7,
+.title5 .line8 {
+  display: none;
+}
+
+.title5 .line9,
+.title5 .line10 {
+  display: flex;
+}
+
+.title5 .line9 .hide,
+.title5 .line10 .hide {
+  margin-top: 1%;
+  margin-left: auto;
+  margin-right: 0;
+  grid-row: 1;
+  grid-column: 1;
+  height: 80%;
+  width: 100%;
+  background-color: #ffffff;
+  animation: typing2 0.4s forwards, blink 0.15s step-end infinite alternate, opt 0.5s forwards;
+  border-left: 0px solid black;
+}
+
+.title5 .line9 p { opacity: 1; }
+.title5 .line9 .hide { animation-delay: 0.3s; }
+.title5 .line10 .hide { animation-delay: 0.8s; }
+.title5 .line10 p { animation: opl 0.7s forwards; }
+
+@keyframes typing2 {
+  0% { width: 100%; }
+  10% { width: 100%; }
+  50% { width: 30%; }
+  100% { width: 0%; }
+}
+
+@media screen and (max-width: 1025px) {
+  .title {
+    right: var(--small);
+    left: inherit;
+    margin-right: var(--small);
+    margin-left: 7vw;
+  }
+}
