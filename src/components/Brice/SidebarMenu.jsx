@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import siteConfig from '../../config/siteConfig';
 import { scrollToHero, scrollToProjects, scrollToAbout } from '../../animations/gsapEngine';
 import './SidebarMenu.css';
 
@@ -83,7 +84,7 @@ export default function SidebarMenu() {
             <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">
               <img src="/img/in.svg" alt="Instagram" />
             </a>
-            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <a href={siteConfig.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
               <img src="/img/ln.svg" alt="LinkedIn" />
             </a>
             <a href="https://www.tiktok.com/" target="_blank" rel="noreferrer" aria-label="TikTok">

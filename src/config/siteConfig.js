@@ -10,8 +10,8 @@ const siteConfig = {
   
   // Contact & Inquiries
   email: "kishore.ai.dev@gmail.com",
-  github: "https://github.com",
-  linkedin: "https://linkedin.com",
+  github: "https://github.com/Kishore-s-19",
+  linkedin: "https://www.linkedin.com/in/kishore-s-20a861224/",
   whatsapp: "https://wa.me",
 
   // Core Value Propositions

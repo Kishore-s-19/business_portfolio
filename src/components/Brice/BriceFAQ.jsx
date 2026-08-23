@@ -12,7 +12,7 @@ export default function BriceFAQ() {
         </div>
         <div className="hr" />
         <p>
-          Tell me about your project; the investment depends on the scope and features needed. For example, expect between <strong>$2,500 and $4,500</strong> for a bespoke business flagship website. For custom software, SaaS, or practical AI automation, pricing is milestone-based. I will provide a transparent, fixed-price quote.
+          Tell me about your project; the investment depends on the scope and features needed. For example, expect between <strong>₹2,499 and ₹15,499</strong> for a bespoke business flagship website. For custom software, SaaS, or practical AI automation, pricing is milestone-based. I will provide a transparent, fixed-price quote.
         </p>
       </div>
 
