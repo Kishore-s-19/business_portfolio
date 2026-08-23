@@ -8,9 +8,9 @@
   font-weight: 100;
   font-style: normal;
   top: 5vh;
-  margin-left: calc((100vw/12)*3);
-  margin-top: 10vh;
-  margin-bottom: 10vh;
+  margin-left: var(--small);
+  margin-top: 5vh;
+  margin-bottom: 5vh;
   width: fit-content;
   left: var(--small);
   display: grid;
