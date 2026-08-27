@@ -117,6 +117,17 @@ export default function Contact() {
               </a>
 
               <a
+                href={siteConfig.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="social-channel-item"
+                data-cursor="INSTAGRAM"
+              >
+                <span>INSTAGRAM</span>
+                <ArrowUpRight size={16} />
+              </a>
+
+              <a
                 href={siteConfig.github}
                 target="_blank"
                 rel="noreferrer"

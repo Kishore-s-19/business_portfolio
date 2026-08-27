@@ -9,10 +9,14 @@ const siteConfig = {
   location: "GLOBAL / REMOTE",
   
   // Contact & Inquiries
-  email: "kishore.ai.dev@gmail.com",
+  email: "hello.kishore.dev@gmail.com",
+  phone: "+91 9342568533",
+  whatsappNumber: "9342568533",
+  whatsapp: "https://wa.me/919342568533",
+  instagram: "https://www.instagram.com/kishoree._.22",
+  instagramHandle: "kishoree._.22",
   github: "https://github.com/Kishore-s-19",
   linkedin: "https://www.linkedin.com/in/kishore-s-20a861224/",
-  whatsapp: "https://wa.me",
 
   // Core Value Propositions
   heroHeading: {

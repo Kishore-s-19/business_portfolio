@@ -48,6 +48,7 @@ export default function Footer() {
               <li><a href={`mailto:${siteConfig.email}`}>EMAIL DIRECTLY</a></li>
               <li><a href={siteConfig.linkedin} target="_blank" rel="noreferrer">LINKEDIN</a></li>
               <li><a href={siteConfig.whatsapp} target="_blank" rel="noreferrer">WHATSAPP</a></li>
+              <li><a href={siteConfig.instagram} target="_blank" rel="noreferrer">INSTAGRAM</a></li>
               <li><a href={siteConfig.github} target="_blank" rel="noreferrer">GITHUB</a></li>
             </ul>
           </div>

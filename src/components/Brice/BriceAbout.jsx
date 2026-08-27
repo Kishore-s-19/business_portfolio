@@ -33,10 +33,7 @@ export default function BriceAbout() {
           <div className="cdes">
             <h4>.Graphic and UX/UI design</h4>
             <div className="citem">
-              <img src="/img/item1.svg" alt="Design Tool 1" />
-              <img src="/img/item2.svg" alt="Design Tool 2" />
-              <img src="/img/item21.svg" alt="Design Tool 3" />
-              <img src="/img/item22.svg" alt="Design Tool 4" />
+              <img src="/img/item1.svg" alt="Figma" />
             </div>
           </div>
 
@@ -44,12 +41,10 @@ export default function BriceAbout() {
           <div className="cdev">
             <h4>.Web & AI development</h4>
             <div className="citem">
-              <img src="/img/item3.svg" alt="Dev Tech 1" />
-              <img src="/img/item4.svg" alt="Dev Tech 2" />
-              <img src="/img/item5.svg" alt="Dev Tech 3" />
-              <img src="/img/item6.svg" alt="Dev Tech 4" />
-              <img src="/img/item7.svg" alt="Dev Tech 5" />
-              <img src="/img/item8.svg" alt="Dev Tech 6" />
+              <img src="/img/item3.svg" alt="SCSS" />
+              <img src="/img/item4.svg" alt="HTML5" />
+              <img src="/img/item5.svg" alt="JavaScript" />
+              <img src="/img/item6.svg" alt="React" />
             </div>
           </div>
         </div>

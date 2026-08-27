@@ -99,17 +99,17 @@ export default function BriceContactDrawer({ isOpen, onClose }) {
 
         {/* Social Icons in Drawer */}
         <div className="reseaux">
-          <a className="rleft" href={siteConfig.linkedin} target="_blank" rel="noreferrer">
+          <a className="rleft" href={siteConfig.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
             <img src="/img/ln.svg" alt="LinkedIn" />
           </a>
-          <a href={siteConfig.github} target="_blank" rel="noreferrer">
-            <img src="/img/in.svg" alt="GitHub" />
+          <a href={siteConfig.instagram} target="_blank" rel="noreferrer" aria-label="Instagram">
+            <img src="/img/in.svg" alt="Instagram" />
           </a>
-          <a className="rleft" href={siteConfig.whatsapp} target="_blank" rel="noreferrer">
-            <img src="/img/tt.svg" alt="WhatsApp" />
+          <a className="rleft" href={siteConfig.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp">
+            <img src="/img/wa.svg" alt="WhatsApp" />
           </a>
-          <a href={siteConfig.linkedin} target="_blank" rel="noreferrer">
-            <img src="/img/yt.svg" alt="Studio" />
+          <a href={siteConfig.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+            <img src="/img/yt.svg" alt="GitHub" />
           </a>
         </div>
       </div>

@@ -79,16 +79,16 @@ export default function SidebarMenu() {
             </a>
           </div>
 
-          {/* 2x2 Social Icons Grid: Instagram, LinkedIn, TikTok, Behance */}
+          {/* 2x2 Social Icons Grid: Instagram, LinkedIn, WhatsApp, Behance */}
           <div className="reseaux">
-            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <a href={siteConfig.instagram} target="_blank" rel="noreferrer" aria-label="Instagram">
               <img src="/img/in.svg" alt="Instagram" />
             </a>
             <a href={siteConfig.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
               <img src="/img/ln.svg" alt="LinkedIn" />
             </a>
-            <a href="https://www.tiktok.com/" target="_blank" rel="noreferrer" aria-label="TikTok">
-              <img src="/img/tt.svg" alt="TikTok" />
+            <a href={siteConfig.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp">
+              <img src="/img/wa.svg" alt="WhatsApp" />
             </a>
             <a href="https://www.behance.net/" target="_blank" rel="noreferrer" aria-label="Behance">
               <img src="/img/yt.svg" alt="Behance" />

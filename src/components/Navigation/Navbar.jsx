@@ -196,6 +196,7 @@ export default function Navbar({ onOpenContact }) {
                 <div className="mobile-menu-socials font-mono">
                   <a href={siteConfig.github} target="_blank" rel="noreferrer">GITHUB</a>
                   <a href={siteConfig.linkedin} target="_blank" rel="noreferrer">LINKEDIN</a>
+                  <a href={siteConfig.instagram} target="_blank" rel="noreferrer">INSTAGRAM</a>
                   <a href={`mailto:${siteConfig.email}`}>EMAIL DIRECTLY</a>
                 </div>
               </div>

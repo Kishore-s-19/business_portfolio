@@ -175,6 +175,7 @@ export default function ContactDrawer({ isOpen, onClose }) {
               <div className="drawer-footer-socials font-mono">
                 <a href={siteConfig.linkedin} target="_blank" rel="noreferrer">LINKEDIN <ArrowUpRight size={12} /></a>
                 <a href={siteConfig.whatsapp} target="_blank" rel="noreferrer">WHATSAPP <ArrowUpRight size={12} /></a>
+                <a href={siteConfig.instagram} target="_blank" rel="noreferrer">INSTAGRAM <ArrowUpRight size={12} /></a>
                 <a href={siteConfig.github} target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={12} /></a>
               </div>
 
