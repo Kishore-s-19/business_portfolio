@@ -207,8 +207,13 @@
     gap: 1.5rem;
     margin-top: 2rem;
     padding: 0 5vh;
+    position: static;
+    width: 100%;
   }
   .contact .reseaux img {
+    width: 28px;
     height: 28px;
+    padding: 0;
+    max-height: none;
   }
 }

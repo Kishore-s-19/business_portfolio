@@ -39,8 +39,9 @@ export default function BriceContactDrawer({ isOpen, onClose }) {
         }),
       });
 
-      if (!res.ok) {
-        throw new Error('Request failed');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || (data.success !== true && data.success !== 'true')) {
+        throw new Error(data.message || 'Request failed');
       }
 
       setSuccessMsg(t.contact.success);
@@ -50,8 +51,8 @@ export default function BriceContactDrawer({ isOpen, onClose }) {
         origin: { y: 0.6 },
       });
       setFormData({ email: '', name: '', message: '' });
-    } catch {
-      setErrorMsg(t.contact.errSend);
+    } catch (err) {
+      setErrorMsg(err?.message && err.message !== 'Request failed' ? err.message : t.contact.errSend);
     } finally {
       setIsSending(false);
     }
