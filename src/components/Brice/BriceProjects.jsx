@@ -1,107 +1,75 @@
-import React, { useRef, useEffect, useState, useCallback } from 'react';
+import React, { useRef, useState } from 'react';
+import siteConfig from '../../config/siteConfig';
+import { useLanguage } from '../../context/LanguageContext';
 import './BriceProjects.css';
-
-const projectsData = [
-  {
-    id: 1,
-    title: 'Bykahomes SaaS',
-    tag: '.Bykahomes',
-    im1: '/img/Byka1.png',
-    im2: '/img/Byka2.png',
-    gradient: 'linear-gradient(rgb(255, 255, 255), #a8e0e08c, #ffec8b7e, rgb(255, 255, 255))',
-    link1: 'https://bykahomes.com/',
-    label1: 'Link to the platform',
-    link2: '#',
-    label2: 'Full-Stack Architecture / Case Study'
-  },
-  {
-    id: 2,
-    title: 'Noje Platform',
-    tag: '.Noje',
-    im1: '/img/Noje 1.png',
-    im2: '/img/Noje 2.png',
-    gradient: 'linear-gradient(rgb(255, 255, 255), #FFE6C5, rgb(255, 255, 255))',
-    link1: '#',
-    label1: 'Link to the platform',
-    link2: '#',
-    label2: 'Web design / Presentation'
-  },
-  {
-    id: 3,
-    title: 'Cognitive Nexus',
-    tag: '.CognitiveNexus',
-    im1: '/img/Champ1.png',
-    im2: '/img/Champ2.png',
-    gradient: 'linear-gradient(rgb(255, 255, 255), #fbffde, rgb(255, 255, 255))',
-    link1: '#',
-    label1: 'AI Engine / Platform',
-    link2: '#',
-    label2: 'Vector Retrieval Architecture'
-  },
-  {
-    id: 4,
-    title: 'Zequin Intelligent Care',
-    tag: '.Zequin',
-    im1: '/img/Zeq1.png',
-    im2: '/img/Zeq2.png',
-    gradient: 'linear-gradient(rgb(255, 255, 255), #E2F8FF, rgb(255, 255, 255))',
-    link1: '#',
-    label1: 'Live Digital Experience',
-    link2: '#',
-    label2: 'Brand & UX Architecture'
-  },
-  {
-    id: 5,
-    title: 'Period Hygiene Flagship',
-    tag: '.Period',
-    im1: '/img/pe.png',
-    im2: '/img/pe2.png',
-    gradient: 'linear-gradient(rgb(255, 255, 255), #E9FFFF, rgb(255, 255, 255))',
-    link1: '#',
-    label1: 'Case Study / Live Experience',
-    link2: '#',
-    label2: 'Design & Code Presentation'
-  },
-  {
-    id: 6,
-    title: 'Mackin Legal Group',
-    tag: '.Mackin',
-    im1: '/img/ma.png',
-    im2: '/img/ma2.png',
-    gradient: 'linear-gradient(rgb(255, 255, 255), #d5ffe1, rgb(255, 255, 255))',
-    link1: '#',
-    label1: 'Enterprise Web Portal',
-    link2: '#',
-    label2: 'Full-Stack Engineering'
-  }
-];
 
 export default function BriceProjects() {
   const cardsRef = useRef(null);
-  const containerRef = useRef(null);
   const scrollAnimRef = useRef(null);
+  const [nextCursor, setNextCursor] = useState({ visible: false, x: 0, y: 0 });
+  const [prevCursor, setPrevCursor] = useState({ visible: false, x: 0, y: 0 });
+  const { t } = useLanguage();
 
-  // Vertical arrow positions
-  const [rightArrowY, setRightArrowY] = useState(null);
-  const [leftArrowY, setLeftArrowY] = useState(null);
-  const [isHoverRight, setIsHoverRight] = useState(false);
-  const [isHoverLeft, setIsHoverLeft] = useState(false);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const projectsData = [
+    {
+      id: 1,
+      title: 'Hershey-Product-site',
+      tag: '.Hersheys',
+      im1: '/projects/kishore/hershey.png',
+      im2: '/img/hershey-desktop-ref.png',
+      gradient: 'linear-gradient(rgb(255, 255, 255), #FFE6D5, rgb(255, 255, 255))',
+      bgColor: '#FFF7F2',
+      links: [
+        { href: 'https://product-site-hershey.vercel.app/', label: t.projects.liveDemo },
+        { href: 'https://github.com/Kishore-s-19/Product-site_Hershey', label: t.projects.github },
+      ],
+    },
+    {
+      id: 2,
+      title: 'Portfolio Website',
+      tag: '.Portfolio',
+      im1: '/projects/kishore/portfolio.png',
+      im2: '/projects/kishore/portfolio-skills.png',
+      gradient: 'linear-gradient(rgb(255, 255, 255), #EDEDED, rgb(255, 255, 255))',
+      bgColor: '#F6F6F6',
+      links: [
+        { href: 'https://kishore-portfolio-beta.vercel.app/', label: t.projects.livePortfolio },
+        { href: 'https://github.com/Kishore-s-19/Portfolio', label: t.projects.github },
+      ],
+    },
+    {
+      id: 3,
+      title: 'Groomup E-commerce Platform',
+      tag: '.Groomup',
+      im1: '/projects/kishore/groomup.png',
+      im2: '/projects/kishore/groomup-ui.png',
+      gradient: 'linear-gradient(rgb(255, 255, 255), #f7bac6, rgb(255, 255, 255))',
+      bgColor: '#FFF5F7',
+      links: [
+        { href: 'https://groomup-app.vercel.app/', label: t.projects.liveDemo },
+        { href: 'https://github.com/Kishore-s-19/GroomupApp', label: t.projects.github },
+      ],
+    },
+    {
+      id: 4,
+      title: 'MenuAR – QR-Based Augmented Reality Menu',
+      tag: '.MenuAR',
+      im1: '/projects/kishore/menuar.png',
+      im2: '/projects/kishore/menuar.png',
+      gradient: 'linear-gradient(rgb(255, 255, 255), #FFE6C5, rgb(255, 255, 255))',
+      bgColor: '#FFF9F0',
+      links: [
+        { href: 'https://menu-ar-tau.vercel.app/restaurant', label: t.projects.liveDemo },
+        { href: 'https://github.com/Kishore-s-19/MenuAR', label: t.projects.github },
+      ],
+    },
+  ];
 
-  // Check scroll position to dynamically show left arrow
-  const checkScrollPos = useCallback(() => {
-    if (cardsRef.current) {
-      setCanScrollLeft(cardsRef.current.scrollLeft > 5);
-    }
-  }, []);
-
-  // Continuous smooth auto-scroll on hover all the way to 0 or end
   const startScroll = (speed) => {
     stopScroll();
     const step = () => {
       if (cardsRef.current) {
         cardsRef.current.scrollLeft += speed;
-        checkScrollPos();
       }
       scrollAnimRef.current = requestAnimationFrame(step);
     };
@@ -115,138 +83,109 @@ export default function BriceProjects() {
     }
   };
 
-  // Right zone hover & vertical mouse tracking
-  const handleMouseMoveRight = (e) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const relativeY = e.clientY - rect.top;
-    const clampedY = Math.max(30, Math.min(rect.height - 30, relativeY));
-    setRightArrowY(clampedY);
+  const handleNextMove = (e) => {
+    setNextCursor({ visible: true, x: e.pageX, y: e.pageY });
   };
 
-  const handleMouseEnterRight = (e) => {
-    setIsHoverRight(true);
-    handleMouseMoveRight(e);
-    startScroll(8);
+  const handlePrevMove = (e) => {
+    setPrevCursor({ visible: true, x: e.pageX, y: e.pageY });
   };
-
-  const handleMouseLeaveRight = () => {
-    setIsHoverRight(false);
-    setRightArrowY(null);
-    stopScroll();
-  };
-
-  // Left zone hover & vertical mouse tracking
-  const handleMouseMoveLeft = (e) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const relativeY = e.clientY - rect.top;
-    const clampedY = Math.max(30, Math.min(rect.height - 30, relativeY));
-    setLeftArrowY(clampedY);
-  };
-
-  const handleMouseEnterLeft = (e) => {
-    setIsHoverLeft(true);
-    handleMouseMoveLeft(e);
-    startScroll(-8);
-  };
-
-  const handleMouseLeaveLeft = () => {
-    setIsHoverLeft(false);
-    setLeftArrowY(null);
-    stopScroll();
-  };
-
-  useEffect(() => {
-    const cardsEl = cardsRef.current;
-    if (cardsEl) {
-      cardsEl.addEventListener('scroll', checkScrollPos);
-      checkScrollPos();
-      return () => {
-        cardsEl.removeEventListener('scroll', checkScrollPos);
-        stopScroll();
-      };
-    }
-  }, [checkScrollPos]);
 
   return (
     <>
       <div id="realisation" />
       <section className="sec5" id="sec5">
         <h2>
-          My best projects <img src="/img/starss.svg" alt="stars" className="stars-title-icon" />
+          {t.projects.heading} <img src="/img/starss.svg" alt="stars" />
         </h2>
 
-        {/* Outer relative container for cards + vertical floating navigation arrows */}
-        <div className="cards-wrapper" ref={containerRef}>
-          {/* Project Cards Row */}
-          <div className="cards" ref={cardsRef}>
-            {projectsData.map((project) => (
-              <div
-                key={project.id}
-                className="card"
-                style={{
-                  backgroundColor: '#F5FFF8',
-                  backgroundImage: project.gradient
-                }}
-              >
-                <div className="img">
-                  <img className="im1" src={project.im1} alt={project.title} />
-                  <img src={project.im2} alt={project.title} />
-                </div>
-
-                <h4>{project.tag}</h4>
-
-                <div className="lien">
-                  <img src="/img/out.svg" alt="External link" />
-                  <a href={project.link1} target="_blank" rel="noreferrer">
-                    {project.label1}
-                  </a>
-                  <a href={project.link2} target="_blank" rel="noreferrer">
-                    {project.label2}
-                  </a>
-                </div>
+        <div className="cards" ref={cardsRef}>
+          {projectsData.map((project, idx) => (
+            <div
+              key={project.id}
+              id={idx === 0 ? 'first' : undefined}
+              className="card"
+              style={{
+                backgroundColor: project.bgColor,
+                backgroundImage: project.gradient,
+              }}
+            >
+              <div className="img">
+                <img className="im1" src={project.im1} alt={project.title} />
+                <img src={project.im2} alt={project.title} />
               </div>
-            ))}
+
+              <h4>{project.tag}</h4>
+
+              <div className="lien">
+                <img src="/img/out.svg" alt="External link" />
+                {project.links.map((lnk, i) => (
+                  <a key={i} href={lnk.href} target="_blank" rel="noreferrer">
+                    {lnk.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          <div
+            id="prev"
+            onMouseEnter={(e) => {
+              startScroll(-7);
+              handlePrevMove(e);
+            }}
+            onMouseMove={handlePrevMove}
+            onMouseLeave={() => {
+              stopScroll();
+              setPrevCursor((p) => ({ ...p, visible: false }));
+            }}
+          >
+            <img src="" alt="" width="40" />
           </div>
 
-          {/* Left Hover Zone & Vertically Movable Black Arrow Key */}
           <div
-            className={`nav-hover-zone nav-prev-zone ${canScrollLeft ? 'active' : ''}`}
-            onMouseEnter={handleMouseEnterLeft}
-            onMouseMove={handleMouseMoveLeft}
-            onMouseLeave={handleMouseLeaveLeft}
+            id="next"
+            onMouseEnter={(e) => {
+              startScroll(7);
+              handleNextMove(e);
+            }}
+            onMouseMove={handleNextMove}
+            onMouseLeave={() => {
+              stopScroll();
+              setNextCursor((p) => ({ ...p, visible: false }));
+            }}
           >
-            <div
-              className={`nav-arrow-btn nav-arrow-left ${isHoverLeft ? 'hovered' : ''}`}
-              style={{
-                top: leftArrowY !== null ? `${leftArrowY}px` : '50%',
-                transform: `translateY(-50%) ${isHoverLeft ? 'scale(1.1)' : 'scale(1)'}`
-              }}
-            >
-              <img src="/img/back.svg" alt="Previous" className="nav-arrow-img" />
-            </div>
-          </div>
-
-          {/* Right Hover Zone & Vertically Movable Black Arrow Key */}
-          <div
-            className="nav-hover-zone nav-next-zone active"
-            onMouseEnter={handleMouseEnterRight}
-            onMouseMove={handleMouseMoveRight}
-            onMouseLeave={handleMouseLeaveRight}
-          >
-            <div
-              className={`nav-arrow-btn nav-arrow-right ${isHoverRight ? 'hovered' : ''}`}
-              style={{
-                top: rightArrowY !== null ? `${rightArrowY}px` : '50%',
-                transform: `translateY(-50%) ${isHoverRight ? 'scale(1.1)' : 'scale(1)'}`
-              }}
-            >
-              <img src="/img/next.svg" alt="Next" className="nav-arrow-img" />
-            </div>
+            <img src="/img/next.svg" alt="Next" width="32" />
           </div>
         </div>
+
+        <h3 className="autre">
+          {t.projects.morePre}
+          <a href={siteConfig.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+          {t.projects.moreMid}
+          <a href={siteConfig.github} target="_blank" rel="noreferrer">
+            Github
+          </a>
+          {t.projects.morePost}
+        </h3>
       </section>
+
+      <img
+        id="nextimg"
+        src="/img/next.svg"
+        alt=""
+        className={nextCursor.visible ? 'visible' : ''}
+        style={{ left: `${nextCursor.x}px`, top: `${nextCursor.y}px` }}
+      />
+      <img
+        id="previmg"
+        src="/img/backk.svg"
+        alt=""
+        className={prevCursor.visible ? 'visible' : ''}
+        style={{ left: `${prevCursor.x}px`, top: `${prevCursor.y}px` }}
+      />
     </>
   );
 }

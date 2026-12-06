@@ -9,13 +9,13 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: #F6F9F7;
+  background-color: #ffffff;
   z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
-  pointer-events: all;
-  transition: opacity 500ms ease, visibility 500ms ease;
+  pointer-events: none;
+  transition: opacity 400ms ease, visibility 400ms ease;
 }
 
 .brice-loader-container.en {

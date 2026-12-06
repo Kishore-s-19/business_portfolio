@@ -1,10 +1,14 @@
 /* ==========================================================================
-   BRICE CLAIN EXACT GLOBAL STYLESHEET RECREATION
-   With #ff583c color theme
+   CLAINWORKS.COM/EN EXACT GLOBAL STYLESHEET RECREATION
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap');
+@font-face {
+  font-family: Cuprum;
+  src: url('/fonts/Montserrat-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -22,8 +26,8 @@ body {
   height: 100%;
   margin: 0px;
   padding: 0px;
-  font-family: "Sora", sans-serif;
-  font-weight: 300;
+  font-family: "Montserrat", "Noto Sans Tamil", "Cuprum", sans-serif;
+  font-weight: 400;
   font-optical-sizing: auto;
   background-color: #ffffff;
   background-size: 100%;
@@ -33,11 +37,11 @@ body {
 }
 
 :root {
-  --lien: #ff583c;
-  --primary: #ff583c;
-  --white: #F6F9F7;
+  --lien: #FF2E00;
+  --primary: #FF5C00;
+  --white: #ffffff;
   --grey: #c3c3c3;
-  --orange: #ff583c;
+  --orange: #FF5C00;
   --content: calc((100vw / 12) * 9.5);
   --menu-width: calc((100vw / 12) * 2.5);
   --small: calc((100vw / 12) * 0.5);
@@ -45,8 +49,8 @@ body {
   --big: calc((100vw / 12) * 2);
 
   /* Fonts */
-  --font-main: "Sora", sans-serif;
-  --font-mono: "Fira Sans", sans-serif;
+  --font-main: "Montserrat", "Noto Sans Tamil", "Cuprum", sans-serif;
+  --font-mono: "Inconsolata", "Noto Sans Tamil", monospace;
 
   /* Transitions */
   --trans-fast: 200ms ease-in-out;
@@ -137,7 +141,7 @@ button {
 }
 
 /* ==========================================================================
-   WORK WITH ME BUTTON (#boutontr) — #ff583c BRAND COLOR
+   WORK WITH ME BUTTON (#boutontr) — EXACT CLAINWORKS.COM/EN PILL CTA
    ========================================================================== */
 #boutontr {
   z-index: 100;
@@ -145,28 +149,30 @@ button {
   top: 5%;
   right: 5%;
   background-color: var(--lien);
-  border-radius: 5px;
-  padding: 8px 24px;
+  border-radius: 30px;
+  padding: 5px 25px;
   display: flex;
   align-items: center;
   overflow: hidden;
   cursor: pointer;
-  box-shadow: 0 4px 15px rgba(255, 88, 60, 0.3);
-  transition: 200ms ease-in-out;
+  box-shadow: 5px 5px 40px 0 rgba(255, 0, 0, 0.3);
+  transition: 150ms ease-in-out;
   text-decoration: none;
 }
 
 #boutontr:hover {
-  background-color: #e04126;
-  box-shadow: 0 6px 20px rgba(255, 88, 60, 0.45);
+  transform: scale(1.2);
+  transition: 150ms ease-in-out;
+  box-shadow: none;
+  cursor: pointer;
 }
 
 #boutontr h4 {
   color: #ffffff;
   font-weight: 700;
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   margin: 0;
-  line-height: 1.2;
+  line-height: 150%;
   font-family: var(--font-main);
   text-align: left;
 }
@@ -175,26 +181,20 @@ button {
   display: flex;
   align-items: center;
   width: 20px;
-  margin-left: 10px;
-  overflow: hidden;
 }
 
 #boutontr .ar img {
-  width: 300px;
-  margin-left: -280px;
-  transition: 150ms ease-in-out;
+  width: 200px;
+  margin-left: -175px;
   filter: brightness(0) invert(1);
-}
-
-#boutontr:hover .ar img {
-  margin-left: -260px;
 }
 
 #boutontr.active {
   top: 40%;
   right: 10%;
   transform: scale(1.3);
-  transition: 200ms ease-in-out;
+  transition: 300ms ease-in-out;
+  bottom: inherit;
 }
 
 /* ==========================================================================
@@ -352,6 +352,10 @@ button {
 
 /* Tablet & Mobile Breakpoints */
 @media screen and (max-width: 1025px) {
+  html {
+    overflow-x: hidden;
+  }
+
   :root {
     --content: 100%;
     --small: calc((100vw / 12) * 0.5);
@@ -366,8 +370,29 @@ button {
   }
 
   #boutontr {
-    top: 2%;
-    right: 3%;
-    padding: 6px 16px;
+    top: inherit;
+    bottom: 5%;
+    right: 5%;
+  }
+  #boutontr.active {
+    bottom: 5%;
+    right: 5%;
+    top: inherit;
+    transform: scale(1);
+  }
+  .cookie-manager-btn {
+    bottom: 5%;
+    left: 5%;
+    right: auto;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  #boutontr {
+    border-radius: 20px;
+    padding: 6px 18px;
+  }
+  #boutontr h4 {
+    font-size: 18px;
   }
 }

@@ -1,121 +1,93 @@
 /* ==========================================================================
-   BRICE CLAIN EXACT PROJECT CAROUSEL STYLES (.sec5 / .cards / .card)
-   With vertical-only black navigation arrow keys
+   CLAINWORKS.COM/EN EXACT PROJECT CAROUSEL STYLES (.sec5 / .cards / .card)
    ========================================================================== */
 
 .sec5 {
-  background-color: white;
+  background-color: #ffffff;
   height: fit-content;
   width: var(--content);
   margin-top: var(--mid);
-  margin-bottom: var(--small);
+  margin-bottom: var(--mid);
   margin-left: auto;
   margin-right: 0;
   position: relative;
 }
 
 .sec5 h2 {
-  font-size: clamp(2.2rem, 3.5vw, 3rem);
+  font-size: 42px;
   font-weight: 700;
   margin-left: var(--small);
-  color: #111111;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+  color: #000000;
 }
 
-.stars-title-icon {
+.sec5 h2 img {
   height: 30px;
-}
-
-/* Outer wrapper for positioning floating navigation triggers & arrows */
-.cards-wrapper {
-  position: relative;
-  width: 100%;
-  margin-top: var(--small);
+  vertical-align: middle;
 }
 
 .cards {
+  margin-top: var(--small);
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
-  border-radius: 5px;
-  padding-left: var(--small);
   padding-right: var(--small);
+  padding-left: var(--small);
   scrollbar-width: none;
   scroll-behavior: auto;
-  position: relative;
-  width: 100%;
 }
 
 .cards::-webkit-scrollbar {
   display: none;
 }
 
-/* ==========================================================================
-   HOVER ZONES & VERTICAL-ONLY MOVABLE ARROW KEYS
-   ========================================================================== */
-
-.nav-hover-zone {
+#next {
+  height: 400px;
+  width: var(--small);
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 100px;
-  z-index: 50;
-  cursor: pointer;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 200ms ease;
-}
-
-.nav-hover-zone.active {
-  pointer-events: auto;
-  opacity: 1;
-}
-
-.nav-prev-zone {
-  left: 0;
-  background: linear-gradient(to right, rgba(255, 255, 255, 0.45), transparent);
-}
-
-.nav-next-zone {
   right: 0;
-  background: linear-gradient(to left, rgba(255, 255, 255, 0.45), transparent);
+  z-index: 30;
+  cursor: none;
 }
 
-/* Arrow Button: Fixed horizontally, movable vertically only within card bounds */
-.nav-arrow-btn {
+#next img {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -60%);
+  position: relative;
+}
+
+#next:hover img {
+  display: none;
+}
+
+#prev {
+  margin-left: 0;
+  height: 350px;
+  width: var(--mid);
   position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  transition: top 0.08s ease-out, transform 0.15s ease;
+  left: 0;
   z-index: 60;
+  cursor: none;
 }
 
-.nav-arrow-left {
-  left: 20px;
+#nextimg,
+#previmg {
+  position: fixed;
+  visibility: hidden;
+  transform: translateX(-50%) translateY(-50%);
+  pointer-events: none;
+  width: 3vw;
+  min-width: 32px;
+  z-index: 999;
 }
 
-.nav-arrow-right {
-  right: 20px;
-}
-
-.nav-arrow-img {
-  width: 36px;
-  height: 36px;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.25));
-  transition: transform 0.18s ease, filter 0.18s ease;
-}
-
-.nav-arrow-btn.hovered .nav-arrow-img {
-  transform: scale(1.15);
-  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+#nextimg.visible,
+#previmg.visible {
+  visibility: visible;
 }
 
 /* ==========================================================================
-   PROJECT CARDS
+   PROJECT CARDS — EXACT 500px -> 600px EXPANDING HOVER & SIDE-BY-SIDE IMAGES
    ========================================================================== */
 
 .card {
@@ -125,24 +97,20 @@
   width: 500px;
   flex: 0 0 auto;
   position: relative;
-  border-radius: 8px;
-  margin-right: 1.5rem;
-}
-
-.card:first-child {
-  margin-left: 0;
 }
 
 .card .img {
   transition: 200ms ease-in-out;
   display: flex;
+  align-items: center;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -60%);
   position: relative;
-  width: 60%;
+  width: 65%;
+  height: 230px;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 12px;
 }
 
 .card .img .im1 {
@@ -163,7 +131,6 @@
 }
 
 @keyframes realb {
-  0% {}
   100% { margin-left: 0%; }
 }
 
@@ -173,8 +140,8 @@
   position: absolute;
   margin: 25px;
   font-size: 25px;
-  font-weight: 700;
-  color: #111111;
+  font-weight: 500;
+  color: #000000;
 }
 
 .card .lien {
@@ -185,51 +152,163 @@
 }
 
 .card .lien img {
-  display: inline-block;
+  display: block;
   margin-bottom: 6px;
-  height: 18px;
+}
+
+.card .aww {
+  top: 0;
+  right: 0;
+  position: absolute;
+  margin: 25px;
+}
+
+.card .aww img {
+  float: left;
+  margin: 10px;
+}
+
+.card:hover .aww a {
+  font-size: 20px;
 }
 
 .card a {
   line-height: 120%;
   display: block;
   transition: 200ms ease-in-out;
-  font-size: 18px;
-  font-weight: 500;
-  color: #222222;
+  color: #000000;
+  font-size: 16px;
 }
 
 .card .img img {
   transition: 200ms ease-in-out;
   width: 100%;
+  height: 220px;
+  flex-shrink: 0;
   object-fit: cover;
+  object-position: top center;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
 .card:hover {
-  box-shadow: inset 5px 5px 40px 0px rgba(0, 0, 0, 0.066);
+  width: 600px;
+  box-shadow: inset 5px 5px 40px 0 rgba(0, 0, 0, 0.066);
 }
 
 .card:hover .img {
-  width: 80%;
+  width: 82%;
+  gap: 12px;
   overflow: visible;
+  transition: 200ms ease-in-out;
 }
 
 .card:hover .img img {
-  width: 50%;
+  transition: 200ms ease-in-out;
+  width: calc(50% - 6px);
+  height: 200px;
 }
 
 .card:hover a {
   line-height: 150%;
-  font-size: 20px;
+  font-size: 25px;
   text-decoration: underline;
-  color: var(--primary);
+  transition: 200ms ease-in-out;
+}
+
+.card a:hover {
+  text-decoration: underline;
+  color: #FF2E00;
+  transition: 100ms ease-in-out;
+}
+
+.sec5 h3 {
+  margin-left: var(--small);
+  margin-top: 1.5rem;
+  font-size: 1.17em;
+  font-weight: 700;
+  color: #000000;
+}
+
+.sec5 .autre a {
+  color: var(--lien);
+  background-image: linear-gradient(#ffffff, #ffffff);
+}
+
+.sec5 .autre a:hover {
+  color: var(--lien);
+  text-decoration: underline;
 }
 
 @media screen and (max-width: 1025px) {
-  .card {
-    width: 80vw;
-  }
-  .nav-hover-zone {
+  #next,
+  #prev,
+  #nextimg,
+  #previmg {
     display: none;
+  }
+  .sec5 {
+    width: 100%;
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+  }
+  .sec5 h2 {
+    font-size: 32px;
+    margin-left: 6vw;
+    margin-right: 6vw;
+    line-height: 1.25;
+  }
+  .cards {
+    padding-left: 6vw;
+    padding-right: 6vw;
+    gap: 14px;
+  }
+  .card {
+    width: 72vw;
+    height: 400px;
+    border-radius: 12px;
+  }
+  .card:hover {
+    width: 72vw;
+  }
+  .card .img {
+    width: 82%;
+    height: 200px;
+  }
+  .card:hover .img {
+    width: 82%;
+  }
+  .card:hover .img img {
+    width: calc(50% - 6px);
+    height: 185px;
+  }
+  .card a {
+    line-height: 150%;
+    font-size: 18px;
+    text-decoration: underline;
+  }
+  .card:hover a {
+    font-size: 18px;
+  }
+  .sec5 h3.autre {
+    margin: 1.5rem 6vw 0;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .sec5 h2 {
+    font-size: 26px;
+  }
+  .card {
+    width: 82vw;
+    height: 380px;
+  }
+  .card:hover {
+    width: 82vw;
+  }
+  #realisation {
+    height: 0;
   }
 }

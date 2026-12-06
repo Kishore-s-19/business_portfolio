@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BRICE CLAIN EXACT SCENARIO STYLES (.sec2 / .message)
+   CLAINWORKS.COM/EN EXACT SCENARIO STYLES (.sec2 / .message)
    ========================================================================== */
 
 .sec2 {
@@ -9,18 +9,23 @@
   background-color: #ffffff;
   margin-left: auto;
   margin-right: 0;
-  margin-top: -100px;
-  padding-top: 100px;
+  margin-top: -200px;
+  padding-top: 150px;
 }
 
 .message {
-  width: 100%;
-  margin-top: 5vh;
+  width: var(--content);
+  margin-top: 7vh;
   overflow: hidden;
   height: fit-content;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+}
+
+.message .scenario-avatar {
+  width: var(--small);
+  height: var(--small);
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
 .message .period {
@@ -28,7 +33,6 @@
   align-items: center;
   margin-left: var(--small);
   margin-right: var(--small);
-  gap: 1.25rem;
 }
 
 .message .moi {
@@ -37,67 +41,38 @@
   justify-content: flex-end;
   margin-right: var(--small);
   margin-left: var(--small);
-  gap: 1.25rem;
-}
-
-.scenario-avatar {
-  width: clamp(45px, 5vw, 65px);
-  height: clamp(45px, 5vw, 65px);
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
-}
-
-.moi-avatar-circle {
-  width: clamp(45px, 5vw, 65px);
-  height: clamp(45px, 5vw, 65px);
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #e03e22, #ff583c);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 1.5rem;
-  flex-shrink: 0;
-  box-shadow: 0 4px 15px rgba(255, 88, 60, 0.3);
 }
 
 .message h3 {
-  padding: 18px 36px;
-  margin: 1vh 0;
-  border-radius: 10px;
-  border-bottom: 2px solid var(--primary);
-  line-height: 180%;
+  padding: 15px 40px;
+  margin: 2vh;
+  border-radius: 50px;
+  line-height: 200%;
   background-color: #f0f0f0;
   font-family: var(--font-main);
-  font-size: clamp(1rem, 1.25vw, 1.25rem);
-  font-weight: 400;
-  color: #111111;
-  max-width: 800px;
+  font-size: 1.17em;
+  font-weight: 700;
+  color: #000000;
 }
 
 .message h3 span {
   color: var(--primary);
-  font-weight: 700;
 }
 
 .button {
-  width: 100%;
-  height: 12vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 2rem;
+  width: var(--content);
+  height: 10vh;
 }
 
 .btnsec2 {
   align-items: center;
-  border-radius: 5px;
+  border-radius: 30px;
   padding: 10px 13px;
-  background-color: transparent;
+  background-color: #ffffff;
   z-index: 1;
   transition: 200ms ease-in-out;
+  opacity: 1;
+  border: 0 solid var(--grey);
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -108,30 +83,83 @@
 .btnsec2:hover {
   box-shadow: none;
   padding: 5px;
+  transition: 200ms ease-in-out;
+}
+
+.btnsec2:hover > img {
+  transition: 2s ease-in-out;
+  animation-play-state: paused;
+  padding-bottom: 3px;
 }
 
 .btnsec2 p {
   margin: 0;
   white-space: nowrap;
   font-size: 17px;
-  font-weight: 700;
+  line-height: 5vh;
   color: #000000;
-  margin-bottom: 0.5rem;
 }
 
 .btnsec2 img {
   background-color: var(--lien);
   height: 4vh;
-  padding: 0% 0.5vh 1vh 0.5vh;
-  border-radius: 5px;
+  padding: 0 0.5vh 1vh 0.5vh;
+  border-radius: 50px;
   aspect-ratio: 1.1;
+  transition: 200ms ease-in-out;
   animation: animdown 0.7s infinite alternate;
 }
 
 @media screen and (max-width: 1025px) {
+  .sec2 {
+    margin-top: -80px;
+    padding-top: 80px;
+  }
+  .message {
+    width: 100%;
+    margin-top: 4vh;
+  }
+  .button {
+    width: 100%;
+  }
+  .message .scenario-avatar {
+    height: 44px;
+    width: 44px;
+    margin-top: 1vh;
+  }
+  .message .moi,
+  .message .period {
+    align-items: flex-start;
+    margin-left: 5vw;
+    margin-right: 5vw;
+    gap: 10px;
+  }
   .message h3 {
-    padding: 15px 25px;
-    font-size: 0.95rem;
-    line-height: 150%;
+    padding: 14px 22px;
+    margin: 1vh 0;
+    border-radius: 26px;
+    line-height: 145%;
+    font-size: 1rem;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .message .moi,
+  .message .period {
+    margin-left: 4vw;
+    margin-right: 4vw;
+  }
+  .message h3 {
+    font-size: 0.92rem;
+    padding: 13px 16px;
+    margin: 8px 0;
+    border-radius: 22px;
+    line-height: 145%;
+    letter-spacing: -0.3px;
+  }
+  .message .scenario-avatar {
+    height: 36px;
+    width: 36px;
+    margin-top: 8px;
   }
 }

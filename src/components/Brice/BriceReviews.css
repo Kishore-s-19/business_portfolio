@@ -82,3 +82,20 @@
   font-family: var(--font-main);
   font-weight: 400;
 }
+
+@media screen and (max-width: 1025px) {
+  .secav {
+    width: 100%;
+    padding: 2rem 6vw 3rem;
+  }
+  .secav h2 {
+    font-size: 28px;
+  }
+  .reviews {
+    padding: 20px 0;
+  }
+  .review-card {
+    max-width: 100%;
+    width: 100%;
+  }
+}

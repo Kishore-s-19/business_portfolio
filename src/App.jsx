@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
+import { useLanguage } from './context/LanguageContext';
 
 import BriceLoader from './components/Brice/BriceLoader';
 import SidebarMenu from './components/Brice/SidebarMenu';
@@ -12,6 +13,7 @@ export default function App() {
   const [contactDrawerOpen, setContactDrawerOpen] = useState(false);
   const [cookiePopupOpen, setCookiePopupOpen] = useState(false);
   const location = useLocation();
+  const { t } = useLanguage();
 
   const handleOpenContact = () => setContactDrawerOpen(true);
   const handleCloseContact = () => setContactDrawerOpen(false);
@@ -21,33 +23,32 @@ export default function App() {
 
   return (
     <div className="app-layout">
-      {/* Exact Page Loader */}
       <BriceLoader />
 
-      {/* Fixed Left Sidebar Menu & Vertical Reading Progress Bar */}
       <SidebarMenu />
 
-      {/* Slide-out Contact Drawer */}
       <BriceContactDrawer
         isOpen={contactDrawerOpen}
         onClose={handleCloseContact}
       />
 
-      {/* Fixed Right Work With Me Button (#boutontr) matching reference markup */}
+      {/* Fixed Right Work With Me Button (#boutontr) */}
       <a
         id="boutontr"
         onClick={handleOpenContact}
         role="button"
         tabIndex={0}
-        aria-label="Work with me"
+        aria-label={t.cta.aria}
       >
-        <h4>Work <br /> with me</h4>
+        <h4>
+          {t.cta.work} <br /> {t.cta.withMe}
+        </h4>
         <div className="ar">
-          <img src="/img/aright.svg" alt="Work with me" />
+          <img src="/img/aright.svg" alt={t.cta.aria} />
         </div>
       </a>
 
-      {/* Cookie Manager Button on bottom right */}
+      {/* Cookie Manager Button */}
       {!cookiePopupOpen && (
         <button
           className="cookie-manager-btn"
@@ -62,22 +63,19 @@ export default function App() {
       {/* Cookie Popup Modal */}
       {cookiePopupOpen && (
         <div className="cookie-popup" id="cookie-popup">
-          <h4>We use cookies</h4>
-          <p>
-            This site uses cookies to enhance your experience. By continuing to browse this site, you accept our use of cookies.
-          </p>
+          <h4>{t.cookie.title}</h4>
+          <p>{t.cookie.body}</p>
           <div className="cookie-buttons">
             <button className="accept" onClick={handleCloseCookiePopup}>
-              Accept
+              {t.cookie.accept}
             </button>
             <button className="decline" onClick={handleCloseCookiePopup}>
-              Decline
+              {t.cookie.decline}
             </button>
           </div>
         </div>
       )}
 
-      {/* Main Routed Content */}
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Home onOpenContact={handleOpenContact} />} />
         <Route path="/work/:slug" element={<ProjectDetail onOpenContact={handleOpenContact} />} />

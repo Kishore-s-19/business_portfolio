@@ -1,88 +1,115 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 import siteConfig from '../../config/siteConfig';
+import { useLanguage } from '../../context/LanguageContext';
 import './BriceContactDrawer.css';
 
 export default function BriceContactDrawer({ isOpen, onClose }) {
   const [formData, setFormData] = useState({ email: '', name: '', message: '' });
   const [successMsg, setSuccessMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+  const [isSending, setIsSending] = useState(false);
+  const { t } = useLanguage();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) {
-      setErrorMsg('Please fill in all fields!');
+      setErrorMsg(t.contact.errEmpty);
       setSuccessMsg('');
       return;
     }
+
+    setIsSending(true);
     setErrorMsg('');
-    setSuccessMsg('Message sent successfully!');
-    confetti({
-      particleCount: 60,
-      spread: 70,
-      origin: { y: 0.6 }
-    });
-    setFormData({ email: '', name: '', message: '' });
+    setSuccessMsg('');
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${siteConfig.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          _subject: `New Portfolio Inquiry from ${formData.name}`,
+          _captcha: 'false',
+        }),
+      });
+
+      if (!res.ok) {
+        throw new Error('Request failed');
+      }
+
+      setSuccessMsg(t.contact.success);
+      confetti({
+        particleCount: 60,
+        spread: 70,
+        origin: { y: 0.6 },
+      });
+      setFormData({ email: '', name: '', message: '' });
+    } catch {
+      setErrorMsg(t.contact.errSend);
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
     <>
-      {/* Background Overlay */}
       <div
         className={`contact_back ${isOpen ? 'cbactive' : ''}`}
         onClick={onClose}
       />
 
-      {/* Slide-out Contact Drawer */}
       <div className={`contact ${isOpen ? 'cactive' : ''}`}>
-        {/* Return Button */}
         <div className="retour" onClick={onClose}>
-          <img src="/img/back.svg" alt="Return" />
-          <p>Return</p>
+          <img src="/img/back.svg" alt={t.contact.returnBtn} />
+          <p>{t.contact.returnBtn}</p>
         </div>
 
-        {/* Direct Contact Header */}
         <div className="num">
-          <h2>Contact</h2>
+          <h2>{t.contact.heading}</h2>
           <a href={`mailto:${siteConfig.email}`}>
             <h3>{siteConfig.email}</h3>
           </a>
           <a href={siteConfig.whatsapp} target="_blank" rel="noreferrer">
-            <h3>WhatsApp Direct</h3>
+            <h3>{t.contact.whatsapp}</h3>
           </a>
         </div>
 
-        {/* Form */}
         <form id="form" onSubmit={handleSubmit}>
-          <p className={`cour c1 ${formData.email.length > 0 ? 'tactive' : ''}`}>Your email</p>
+          <p className={`cour c1 ${formData.email.length > 0 ? 'tactive' : ''}`}>{t.contact.emailLabel}</p>
           <div className="input_group">
             <input
               type="email"
               name="email"
-              placeholder="Your email"
+              placeholder={t.contact.emailPlaceholder}
               required
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             />
           </div>
 
-          <p className={`cour c2 ${formData.name.length > 0 ? 'tactive' : ''}`}>Your full name</p>
+          <p className={`cour c2 ${formData.name.length > 0 ? 'tactive' : ''}`}>{t.contact.nameLabel}</p>
           <div className="input_group">
             <input
               type="text"
               name="name"
-              placeholder="Your full name"
+              placeholder={t.contact.namePlaceholder}
               required
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             />
           </div>
 
-          <p className={`cour c3 ${formData.message.length > 0 ? 'tactive' : ''}`}>Your project</p>
+          <p className={`cour c3 ${formData.message.length > 0 ? 'tactive' : ''}`}>{t.contact.projectLabel}</p>
           <div className="input_group">
             <textarea
               name="message"
-              placeholder="How can I help you?"
+              placeholder={t.contact.projectPlaceholder}
               required
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
@@ -93,11 +120,12 @@ export default function BriceContactDrawer({ isOpen, onClose }) {
           {successMsg && <p id="succ">{successMsg}</p>}
 
           <div className="input_group">
-            <button type="submit">Send</button>
+            <button type="submit" disabled={isSending}>
+              {isSending ? t.contact.sending : t.contact.send}
+            </button>
           </div>
         </form>
 
-        {/* Social Icons in Drawer */}
         <div className="reseaux">
           <a className="rleft" href={siteConfig.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
             <img src="/img/ln.svg" alt="LinkedIn" />
@@ -109,7 +137,7 @@ export default function BriceContactDrawer({ isOpen, onClose }) {
             <img src="/img/wa.svg" alt="WhatsApp" />
           </a>
           <a href={siteConfig.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-            <img src="/img/yt.svg" alt="GitHub" />
+            <img src="/img/gh.svg" alt="GitHub" />
           </a>
         </div>
       </div>

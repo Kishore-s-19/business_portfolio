@@ -1,22 +1,19 @@
 /* ==========================================================================
-   BRICE CLAIN EXACT PINNED CHAPTER TITLE STYLES (.title)
-   Positioned top-left of the content section
+   CLAINWORKS.COM/EN EXACT PINNED CHAPTER TITLE STYLES (.title)
    ========================================================================== */
 
 .title {
-  font-family: "Fira Sans", sans-serif;
-  font-weight: 100;
-  font-style: normal;
+  font-family: Inconsolata, monospace;
   top: 5vh;
   margin-left: var(--small);
-  margin-top: 5vh;
-  margin-bottom: 5vh;
+  margin-top: 10vh;
+  margin-bottom: 10vh;
   width: fit-content;
   left: var(--small);
   display: grid;
   z-index: 50;
   position: sticky;
-  border-radius: 5px;
+  border-radius: 30px;
 }
 
 .title .line3,
@@ -31,68 +28,72 @@
 }
 
 .texttitle {
-  border-radius: 5px;
+  border-radius: 20px;
   padding: 10px 20px;
+  background-color: #ffffff;
+  border: var(--grey) solid 2px;
   line-height: 200%;
   grid-column: 1;
   grid-row: 1;
-  position: relative;
+  box-shadow: 5px 5px 40px 0 rgba(178, 178, 178, 0.413);
 }
 
-.texttitle::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  z-index: -5;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  filter: blur(10px);
-  background-color: white;
+.textcontain {
+  overflow: hidden;
+  display: grid;
 }
 
 .texttitle h5 {
-  margin: 0px;
-  font-size: 1.6rem;
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
   grid-row: 1;
   grid-column: 1;
   padding-right: 10px;
-  font-weight: 500;
-  color: #111111;
+  color: #000000;
   white-space: nowrap;
-  font-family: var(--font-main);
+  font-family: Inconsolata, "Noto Sans Tamil", monospace;
+}
+
+.lang-ta .texttitle h5 {
+  font-size: 1.2rem;
+}
+
+@media screen and (max-width: 600px) {
+  .lang-ta .texttitle h5 {
+    font-size: 0.92rem;
+  }
 }
 
 .texttitle p {
-  margin: 0%;
-  font-size: 1.6rem;
-  margin-right: 15px;
-  color: #888888;
+  margin: 0;
+  font-size: 1.5rem;
+  margin-right: 20px;
+  color: gray;
   opacity: 0;
-  font-family: "Fira Sans", sans-serif;
-  font-weight: 300;
+  font-family: Inconsolata, monospace;
 }
 
 .texttitle span {
   color: var(--primary);
-  font-weight: 700;
 }
 
 .title .orange {
-  z-index: -10;
-  width: 65px;
-  height: 65px;
+  z-index: -1;
+  width: 60px;
+  height: 60px;
   margin-left: -20px;
   margin-top: -20px;
-  background: linear-gradient(135deg, #ffd3cb 0%, #ff8a75 50%, #ff583c 100%);
-  border-radius: 8px;
-  box-shadow: 0 4px 20px rgba(255, 88, 60, 0.25);
+  background-color: #ff7a00;
+  border-radius: 15px;
+  grid-row: 1;
+  grid-column: 1;
 }
 
 /* Title State 1 (Lines 1 & 2) */
-.title1 .line1,
-.title1 .line2 {
+.title1 .line {
   display: flex;
+  align-items: center;
 }
 
 .title1 .line1 .hide,
@@ -106,7 +107,7 @@
   width: 100%;
   background-color: #ffffff;
   animation: typing2 0.4s forwards, blink 0.15s step-end infinite alternate, opt 0.5s forwards;
-  border-left: 0px solid black;
+  border-left: 0 solid #000000;
 }
 
 .title1 .line1 p { opacity: 1; }
@@ -140,6 +141,7 @@
 .title2 .line3,
 .title2 .line4 {
   display: flex;
+  align-items: center;
 }
 
 .title2 .line3 .hide,
@@ -153,7 +155,7 @@
   width: 100%;
   background-color: #ffffff;
   animation: typing2 0.4s forwards, blink 0.15s step-end infinite alternate, opt 0.5s forwards;
-  border-left: 0px solid black;
+  border-left: 0 solid #000000;
 }
 
 .title2 .line3 p { opacity: 1; }
@@ -176,6 +178,7 @@
 .title3 .line5,
 .title3 .line6 {
   display: flex;
+  align-items: center;
 }
 
 .title3 .line5 .hide,
@@ -189,7 +192,7 @@
   width: 100%;
   background-color: #ffffff;
   animation: typing2 0.4s forwards, blink 0.15s step-end infinite alternate, opt 0.5s forwards;
-  border-left: 0px solid black;
+  border-left: 0 solid #000000;
 }
 
 .title3 .line5 p { opacity: 1; }
@@ -212,6 +215,7 @@
 .title4 .line7,
 .title4 .line8 {
   display: flex;
+  align-items: center;
 }
 
 .title4 .line7 .hide,
@@ -225,7 +229,7 @@
   width: 100%;
   background-color: #ffffff;
   animation: typing2 0.4s forwards, blink 0.15s step-end infinite alternate, opt 0.5s forwards;
-  border-left: 0px solid black;
+  border-left: 0 solid #000000;
 }
 
 .title4 .line7 p { opacity: 1; }
@@ -248,6 +252,7 @@
 .title5 .line9,
 .title5 .line10 {
   display: flex;
+  align-items: center;
 }
 
 .title5 .line9 .hide,
@@ -261,7 +266,7 @@
   width: 100%;
   background-color: #ffffff;
   animation: typing2 0.4s forwards, blink 0.15s step-end infinite alternate, opt 0.5s forwards;
-  border-left: 0px solid black;
+  border-left: 0 solid #000000;
 }
 
 .title5 .line9 p { opacity: 1; }
@@ -280,7 +285,37 @@
   .title {
     right: var(--small);
     left: inherit;
+    margin-left: var(--small);
     margin-right: var(--small);
+    z-index: 100;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .title {
     margin-left: 7vw;
+    margin-right: 0;
+  }
+  .title .hide {
+    height: 95%;
+  }
+  .title h5 {
+    font-size: 1.2rem;
+    letter-spacing: -0.7px;
+    white-space: nowrap;
+  }
+  .texttitle {
+    padding: 10px;
+    line-height: 150%;
+  }
+  .texttitle p {
+    margin-right: 7px;
+    font-size: 0.9rem;
+  }
+  .title .orange {
+    width: 50px;
+    height: 50px;
+    margin-left: -15px;
+    margin-top: -15px;
   }
 }

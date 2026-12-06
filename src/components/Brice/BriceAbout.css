@@ -1,47 +1,44 @@
 /* ==========================================================================
-   BRICE CLAIN EXACT ABOUT SECTION STYLES (.sec6 / .comp / .cdes / .cdev)
+   CLAINWORKS.COM/EN EXACT ABOUT SECTION STYLES (.sec6 / .comp / .cdes / .cdev)
    ========================================================================== */
 
 .sec6 {
   height: fit-content;
   width: var(--content);
   margin-left: auto;
-  padding-top: var(--small);
   margin-right: 0;
   background-color: #ffffff;
-  padding-bottom: 3rem;
+  padding-bottom: 2rem;
 }
 
 .sec6 h1 {
-  font-size: clamp(2.4rem, 4vw, 48px);
+  font-size: 48px;
   margin-bottom: 0;
   margin-top: 0;
-  font-weight: 800;
-  color: #111111;
+  font-weight: 700;
+  color: #000000;
   font-family: var(--font-main);
-  letter-spacing: -0.03em;
 }
 
 .sec6 h3 {
   margin-top: 5px;
-  font-size: 1.3rem;
-  color: #666666;
-  font-family: "Fira Sans", sans-serif;
+  font-size: 1.17em;
+  font-weight: 700;
+  color: #000000;
 }
 
 .sec6 h5 {
-  margin-top: 4vh;
-  font-size: clamp(1.2rem, 1.8vw, 32px);
+  margin-top: 5vh;
+  font-size: 32px;
   font-weight: 400;
-  color: #111111;
-  line-height: 1.4;
+  color: #000000;
+  line-height: 1.35;
 }
 
 .sec6 a {
-  margin-top: 3vh;
+  margin-top: 5vh;
   text-decoration: underline;
-  color: #111111;
-  font-weight: 600;
+  color: #000000;
   display: inline-block;
   transition: color 200ms ease;
 }
@@ -53,84 +50,161 @@
 .sec6 .txt {
   padding: var(--small);
   padding-top: 0;
-  width: 70%;
-  max-width: 850px;
+  width: 60%;
 }
 
-.sec6 .txt p,
-.sec6 .txt a {
-  font-size: clamp(1rem, 1.3vw, 20px);
-  color: #444444;
-  line-height: 1.7;
+.sec6 .txt p {
+  font-size: 16px;
+  color: #000000;
+  line-height: 1.65;
+  margin-top: 1rem;
 }
 
 .sec6 .comp {
   display: flex;
   margin-left: var(--small);
   margin-bottom: var(--small);
-  margin-top: 3rem;
-  gap: 4rem;
+  margin-top: 2rem;
 }
 
 .sec6 .cdev {
-  margin-left: 0;
+  margin-left: 5vw;
 }
 
 .sec6 h4 {
-  margin: 0px;
-  font-size: 1.3rem;
+  margin: 0;
+  font-size: 1.5rem;
   font-weight: 700;
-  color: #111111;
-  margin-bottom: 1rem;
+  color: #000000;
 }
 
 .sec6 .citem {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
   align-items: center;
 }
 
 .sec6 img {
+  margin: 10px 10px 10px 0;
   height: 5vh;
-  min-height: 35px;
   transition: transform 200ms ease;
 }
 
 .sec6 img:hover {
-  transform: scale(1.15);
+  transform: scale(1.12);
 }
 
 .bottom {
+  bottom: 10px;
   text-align: center;
-  padding: 30px 10px 10px 10px;
-  border-top: 1px solid #eeeeee;
-  margin-top: 4rem;
+  padding-top: 1rem;
 }
 
 .bottom div {
-  font-size: 15px;
-  color: #888888;
-  font-family: "Fira Sans", sans-serif;
+  font-size: 14px;
+  color: #444444;
 }
 
 .bottom a {
   margin-top: 0;
-  color: #888888;
-  text-decoration: none;
+  color: #444444;
+  text-decoration: underline;
+  margin-left: 6px;
 }
 
 .bottom a:hover {
   color: var(--lien);
-  text-decoration: underline;
+}
+
+/* Modal for Privacy Policy & Legal Notice */
+.modal {
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  background-color: #ffffff;
+  margin: 8% auto;
+  padding: 28px 32px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 680px;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.modal-content .close {
+  position: absolute;
+  right: 20px;
+  top: 14px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #555;
+}
+
+.modal-content .close:hover {
+  color: var(--lien);
+}
+
+.modal-content h2 {
+  margin-bottom: 16px;
+  font-size: 1.6rem;
+}
+
+.modal-content h3 {
+  margin-top: 16px;
+  margin-bottom: 8px;
+  font-size: 1.15rem;
+}
+
+.modal-content p,
+.modal-content ul {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.modal-content ul {
+  padding-left: 20px;
 }
 
 @media screen and (max-width: 1025px) {
+  .sec6 {
+    width: 100%;
+    margin-top: 3rem;
+  }
   .sec6 .txt {
-    width: 90vw;
+    width: 100%;
+    padding: 0 6vw;
   }
   .sec6 .comp {
     flex-direction: column;
+    margin-left: 6vw;
+    margin-right: 6vw;
     gap: 2rem;
+  }
+  .sec6 .cdev {
+    margin: 0;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .sec6 h1 {
+    font-size: 34px;
+  }
+  .sec6 h5 {
+    margin-top: 2rem;
+    font-size: 20px;
+    font-weight: 400;
+  }
+  .sec6 .comp {
+    margin-bottom: 5rem;
   }
 }

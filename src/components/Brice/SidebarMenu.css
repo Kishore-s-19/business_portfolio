@@ -1,6 +1,5 @@
 /* ==========================================================================
-   BRICE CLAIN EXACT SIDEBAR MENU STYLES (.menu / .men / .reseaux / #myBar)
-   Exact match to reference sidebar image
+   CLAINWORKS.COM/EN EXACT SIDEBAR MENU STYLES (.menu / .men / .reseaux / #myBar)
    ========================================================================== */
 
 .menu {
@@ -8,96 +7,131 @@
   top: 0;
   left: 0;
   position: fixed;
-  height: 100vh;
+  border-radius: 0;
+  height: 100%;
   background-color: #ffffff;
+  text-align: center;
   z-index: 100;
   transition: 200ms ease-in-out;
-  box-shadow: 5px 0px 35px 0px rgba(0, 0, 0, 0.04);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 3vh 0 3.5vh 0;
+  padding: 2vh 0 3vh 0;
 }
 
-/* Circular Portrait Avatar matching screenshot */
+.menu:hover {
+  box-shadow: 5px 5px 40px 0 rgba(255, 0, 0, 0.101);
+  left: 1%;
+  transition: 200ms ease-in-out;
+}
+
+.menuh {
+  box-shadow: inherit;
+  opacity: 1;
+  left: 0;
+  transition: 200ms ease-in-out;
+}
+
+/* Circular Portrait Avatar */
 #imgprofil {
-  width: calc((100vw / 12) * 1.85);
-  max-width: 175px;
-  min-width: 130px;
+  margin-top: 6%;
+  width: 20vh;
+  max-width: var(--big);
   border-radius: 50%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   cursor: pointer;
   transition: transform 200ms ease-in-out;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
 }
 
 #imgprofil:hover {
   transform: scale(1.03);
 }
 
-/* Navigation list with clean vertical spacing */
+/* Navigation list */
 .men {
-  width: 80%;
-  max-width: 210px;
+  margin: auto;
+  width: fit-content;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  margin: auto 0;
+  gap: 0.4rem;
 }
 
 .men a {
-  height: 42px;
+  height: 60px;
+  padding: 15px;
   display: flex;
   align-items: center;
   color: #000000;
-  border-radius: 5px;
+  border-radius: 15px;
   white-space: nowrap;
+  margin-right: 15px;
   cursor: pointer;
-  transition: background-color 150ms ease;
-  padding: 0 8px;
+  transition: 50ms ease-in-out;
 }
 
-.men a img {
-  width: 32px;
-  height: 32px;
-  margin-right: 16px;
-  object-fit: contain;
-  transition: transform 150ms ease, filter 150ms ease;
-  filter: brightness(0); /* Solid black by default */
+.men .ang {
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  display: none;
 }
 
 .men h5 {
-  font-size: 1.25rem;
+  padding-right: 15px;
+  font-size: 1.3rem;
   font-weight: 700;
   margin: 0;
   color: #000000;
   font-family: var(--font-main);
-  letter-spacing: -0.01em;
 }
 
-/* Active & Selected State matching reference screenshot */
-.men .active h5,
-.men .select h5 {
+.men h4 {
+  color: #5c5c5c;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.men img {
+  margin-right: 14px;
+  height: 36px;
+  width: 36px;
+  object-fit: contain;
+  transition: transform 150ms ease, filter 150ms ease;
+  filter: brightness(0);
+}
+
+.men .drag {
+  display: none;
+}
+
+/* Active State matching exact inset shadow rounded pill */
+.men .active {
   color: var(--lien);
-  background-color: #F6F9F7;
-  border-left: 2.5px solid var(--lien);
-  border-radius: 5px;
-  padding: 10px 18px;
-  text-align: left;
-  font-weight: 800;
+  transition: 50ms ease-in-out;
 }
 
-/* Selected icon turns brand color (#ff583c) and scales slightly */
-.men .active img,
-.men .select img {
-  filter: invert(47%) sepia(89%) saturate(1786%) hue-rotate(334deg) brightness(101%) contrast(101%);
-  transform: scale(1.22);
+.men .active h5 {
+  color: var(--lien);
+  box-shadow: inset 4px 4px 15px 0 #00000018;
+  transition: 50ms ease-in-out;
+  border-radius: 15px;
+  padding: 10px 15px;
+  text-align: left;
+  font-weight: 700;
+}
+
+.men .active img {
+  filter: invert(32%) sepia(97%) saturate(4200%) hue-rotate(358deg) brightness(100%) contrast(105%);
 }
 
 .men a:hover img {
-  transform: scale(1.1);
+  transform: scale(1.08);
+}
+
+.click {
+  pointer-events: none;
 }
 
 /* Bottom Container: Language selector & Social icons */
@@ -105,11 +139,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.2rem;
+  gap: 0.75rem;
   width: 100%;
 }
 
-/* Language toggle EN / FR */
 .lang {
   display: flex;
   align-items: center;
@@ -118,80 +151,155 @@
 
 .lang a,
 .lang p {
-  padding: 0px;
-  margin: 0px;
+  padding: 0;
+  margin: 0;
   font-size: 16px;
   font-weight: 600;
   color: #888888;
   font-family: var(--font-main);
+  cursor: pointer;
 }
 
 .lang-slash {
   color: #888888;
 }
 
+.lang .active p,
 .lang .active,
+.lang a:hover p,
 .lang a:hover {
   font-weight: 800;
   color: var(--lien);
 }
 
-/* 2x2 Social Icons Grid: pure black, clean spacing */
+/* 2x2 Social Icons Grid matching exact clainworks.com/en/ .reseaux */
 .reseaux {
   display: grid;
-  grid-template-columns: repeat(2, 38px);
-  gap: 12px 18px;
   justify-content: center;
-  justify-items: center;
-  width: 100%;
+  grid-template-columns: 40% 40%;
+  padding-bottom: 2vh;
+  justify-items: stretch;
+  width: calc((100vw / 12) * 1.5);
 }
 
 .reseaux a {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
+  transition: 50ms ease-in-out;
+}
+
+.reseaux .rleft {
+  justify-content: flex-end;
 }
 
 .reseaux img {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-  filter: brightness(0); /* Sharp solid black icons */
-  transition: transform 120ms ease;
+  padding: 1.5vh;
+  max-height: 7vh;
+  width: auto;
+  filter: brightness(0);
 }
 
-.reseaux a:hover img {
-  transform: scale(1.25);
+.reseaux a:hover {
+  transform: scale(1.3);
+  transition: 50ms ease-in-out;
 }
 
-/* Progress bar */
+/* Top Horizontal Scroll Progress Bar matching clainworks.com/en/ */
 .progress-container {
-  height: 100vh;
-  width: 2px;
-  background: #f1f1f1;
+  width: var(--content);
+  height: 4px;
+  background-color: #f1f1f1;
   position: fixed;
   top: 0;
-  left: calc((100vw / 12) * 2.5);
+  right: 0;
   z-index: 10;
 }
 
 .progress-bar {
-  height: 0;
+  height: 4px;
   background: var(--primary);
-  width: 2px;
+  width: 0;
   transition: width 0.2s ease-out;
 }
 
+/* Mobile Floating Frosted-Glass Draggable Dock matching 10_mobile_hero.png */
 @media screen and (max-width: 1025px) {
   .menu {
+    right: 0;
+    left: inherit;
+    height: 0;
+    width: auto;
+    padding: 0;
+    background: transparent;
+  }
+
+  .menu:hover {
+    transform: inherit;
+    left: inherit;
+    box-shadow: none;
+  }
+
+  .menu #imgprofil,
+  .menu .sidebar-bottom-wrap,
+  .menu h5 {
     display: none;
   }
+
+  .men {
+    margin-right: 2vh;
+    padding-right: 0;
+    margin-top: 38vh;
+    padding: 8px 6px 2vh 6px;
+    background: rgba(255, 255, 255, 0.76);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5.2px);
+    -webkit-backdrop-filter: blur(5.2px);
+    border: 1px solid rgba(255, 255, 255, 0.44);
+  }
+
+  .men a {
+    height: auto;
+    padding: 8px;
+    margin-top: 1vh;
+    margin-right: 0;
+    justify-content: center;
+  }
+
+  .men .ang {
+    display: flex;
+  }
+
+  .men img {
+    height: 7vw;
+    width: 7vw;
+    margin-right: 0;
+  }
+
+  .men .drag {
+    display: block;
+    margin: auto;
+    height: 4vw;
+    width: auto;
+    margin-top: 2vh;
+    cursor: grab;
+    filter: none;
+  }
+
   .progress-container {
     width: 100vw;
-    height: 3px;
+    height: 4px;
     top: 0;
     left: 0;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .men img {
+    height: 10vw;
+    width: 10vw;
+  }
+  .men a {
+    padding: 5px;
   }
 }
