@@ -9,7 +9,7 @@ const siteConfig = {
   location: "GLOBAL / REMOTE",
   
   // Contact & Inquiries
-  email: "kishores9342@gmail.com",
+  email: "kishores93425@gmail.com",
   phone: "+91 9342568533",
   whatsappNumber: "9342568533",
   whatsapp: "https://wa.me/919342568533",
