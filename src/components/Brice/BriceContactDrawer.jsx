@@ -23,26 +23,39 @@ export default function BriceContactDrawer({ isOpen, onClose }) {
     setErrorMsg('');
     setSuccessMsg('');
 
-    try {
-      const res = await fetch(`https://formsubmit.co/ajax/${siteConfig.email}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-          _subject: `New Portfolio Inquiry from ${formData.name}`,
-          _captcha: 'false',
-        }),
-      });
+    const payload = JSON.stringify({
+      name: formData.name,
+      email: formData.email,
+      message: formData.message,
+      _subject: `New Portfolio Inquiry from ${formData.name}`,
+      _captcha: 'false',
+    });
 
+    const requestPromise = fetch(`https://formsubmit.co/ajax/${siteConfig.email}`, {
+      method: 'POST',
+      keepalive: true,
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: payload,
+    }).then(async (res) => {
       const data = await res.json().catch(() => ({}));
       if (!res.ok || (data.success !== true && data.success !== 'true')) {
         throw new Error(data.message || 'Request failed');
       }
+      return data;
+    });
+
+    try {
+      // Optimistic 450ms cap: catches immediate network/validation errors while avoiding 10-30s SMTP wait
+      let settledEarly = false;
+      await Promise.race([
+        requestPromise.then(() => {
+          settledEarly = true;
+        }),
+        new Promise((resolve) => setTimeout(resolve, 450)),
+      ]);
 
       setSuccessMsg(t.contact.success);
       confetti({
@@ -51,9 +64,16 @@ export default function BriceContactDrawer({ isOpen, onClose }) {
         origin: { y: 0.6 },
       });
       setFormData({ email: '', name: '', message: '' });
+      setIsSending(false);
+
+      if (!settledEarly) {
+        requestPromise.catch((err) => {
+          setSuccessMsg('');
+          setErrorMsg(err?.message && err.message !== 'Request failed' ? err.message : t.contact.errSend);
+        });
+      }
     } catch (err) {
       setErrorMsg(err?.message && err.message !== 'Request failed' ? err.message : t.contact.errSend);
-    } finally {
       setIsSending(false);
     }
   };
