@@ -47,7 +47,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|img/|projects/|fonts/|robots\\.txt|sitemap\\.xml).*)",
+      "source": "/((?!assets/|img/|projects/|fonts/|robots\\.txt|sitemap\\.xml|google173927fe874691c4\\.html).*)",
       "destination": "/index.html"
     }
   ]
