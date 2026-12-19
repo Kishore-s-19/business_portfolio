@@ -18,7 +18,7 @@ export default function BriceScenario() {
     <section className="sec2" id="sec2">
       <div className="message">
         <div className="period m1">
-          <img src="/img/LogoPeriod.png" alt="Client logo" className="scenario-avatar" />
+          <img src="/img/LogoPeriod.webp" alt="Client logo" className="scenario-avatar" loading="lazy" decoding="async" />
           <h3>
             {lang === 'ta' ? (
               <>
@@ -66,11 +66,11 @@ export default function BriceScenario() {
               </>
             )}
           </h3>
-          <img src="/img/profile.png" alt="Builder avatar" className="scenario-avatar" />
+          <img src="/img/profile.webp" alt="Kishore S avatar" className="scenario-avatar" loading="lazy" decoding="async" />
         </div>
 
         <div className="period m3">
-          <img src="/img/LogoPeriod.png" alt="Client logo" className="scenario-avatar" />
+          <img src="/img/LogoPeriod.webp" alt="Client logo" className="scenario-avatar" loading="lazy" decoding="async" />
           <h3>{t.scenario.m3}</h3>
         </div>
       </div>

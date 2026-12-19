@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { useLanguage } from './context/LanguageContext';
 
@@ -7,7 +7,7 @@ import SidebarMenu from './components/Brice/SidebarMenu';
 import BriceContactDrawer from './components/Brice/BriceContactDrawer';
 
 import Home from './pages/Home';
-import ProjectDetail from './pages/ProjectDetail';
+const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
 
 export default function App() {
   const [contactDrawerOpen, setContactDrawerOpen] = useState(false);
@@ -76,11 +76,13 @@ export default function App() {
         </div>
       )}
 
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<Home onOpenContact={handleOpenContact} />} />
-        <Route path="/work/:slug" element={<ProjectDetail onOpenContact={handleOpenContact} />} />
-        <Route path="*" element={<Home onOpenContact={handleOpenContact} />} />
-      </Routes>
+      <Suspense fallback={null}>
+        <Routes location={location} key={location.pathname}>
+          <Route path="/" element={<Home onOpenContact={handleOpenContact} />} />
+          <Route path="/work/:slug" element={<ProjectDetail onOpenContact={handleOpenContact} />} />
+          <Route path="*" element={<Home onOpenContact={handleOpenContact} />} />
+        </Routes>
+      </Suspense>
     </div>
   );
 }

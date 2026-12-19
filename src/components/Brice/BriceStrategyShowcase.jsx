@@ -44,15 +44,19 @@ export default function BriceStrategyShowcase() {
               <img
                 className="pe"
                 id="pe1"
-                src="/img/hershey-desktop-ref.png"
+                src="/img/hershey-desktop-ref.webp"
                 alt="Hershey Desktop Showcase"
+                loading="lazy"
+                decoding="async"
                 onLoad={handleImgLoad}
               />
             </div>
             <img
               className="mac"
-              src="/img/mac-tight.png"
+              src="/img/mac-tight.webp"
               alt="MacBook Frame"
+              loading="lazy"
+              decoding="async"
               onLoad={handleImgLoad}
             />
           </div>
@@ -77,15 +81,19 @@ export default function BriceStrategyShowcase() {
               <img
                 className="pem"
                 id="pe2"
-                src="/img/hershey-mobile-ref.png"
+                src="/img/hershey-mobile-ref.webp"
                 alt="Hershey Mobile Showcase"
+                loading="lazy"
+                decoding="async"
                 onLoad={handleImgLoad}
               />
             </div>
             <img
               className="iphone"
-              src="/img/iphone.png"
+              src="/img/iphone.webp"
               alt="iPhone Frame"
+              loading="lazy"
+              decoding="async"
               onLoad={handleImgLoad}
             />
           </div>
@@ -112,15 +120,19 @@ export default function BriceStrategyShowcase() {
               <img
                 className="pe"
                 id="pe1m"
-                src="/img/hershey-desktop-ref.png"
+                src="/img/hershey-desktop-ref.webp"
                 alt="Hershey Desktop Showcase"
+                loading="lazy"
+                decoding="async"
                 onLoad={handleImgLoad}
               />
             </div>
             <img
               className="mac"
-              src="/img/mac-tight.png"
+              src="/img/mac-tight.webp"
               alt="MacBook Frame"
+              loading="lazy"
+              decoding="async"
               onLoad={handleImgLoad}
             />
           </div>
@@ -132,15 +144,19 @@ export default function BriceStrategyShowcase() {
               <img
                 className="pem"
                 id="pe2m"
-                src="/img/hershey-mobile-ref.png"
+                src="/img/hershey-mobile-ref.webp"
                 alt="Hershey Mobile Showcase"
+                loading="lazy"
+                decoding="async"
                 onLoad={handleImgLoad}
               />
             </div>
             <img
               className="iphone"
-              src="/img/iphone.png"
+              src="/img/iphone.webp"
               alt="iPhone Frame"
+              loading="lazy"
+              decoding="async"
               onLoad={handleImgLoad}
             />
           </div>

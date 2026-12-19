@@ -6,11 +6,11 @@ export default function BriceLoader({ onLoaded }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Exact loader timing from reference site
+    // Fast non-blocking loader timing for optimal LCP
     const timer = setTimeout(() => {
       setLoading(false);
       if (onLoaded) onLoaded();
-    }, 1800);
+    }, 650);
 
     return () => clearTimeout(timer);
   }, [onLoaded]);

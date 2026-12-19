@@ -67,8 +67,12 @@ export default function SidebarMenu() {
       <aside className="menu menuh">
         <img
           id="imgprofil"
-          src="/img/profile.png"
-          alt="Profile Avatar"
+          src="/img/profile.webp"
+          alt="Kishore S Profile Avatar"
+          width="175"
+          height="175"
+          fetchPriority="high"
+          decoding="async"
           onClick={() => handleNav(0, scrollToHero)}
           role="button"
           tabIndex={0}

@@ -38,7 +38,7 @@ export default function BriceHero({ onOpenContact }) {
       <img ref={setItemRef(6)} className="it item7" src="/img/item7.svg" alt="" />
       <img ref={setItemRef(7)} className="it item8" src="/img/item8.svg" alt="" />
 
-      <img className="hero-mobile-avatar" src="/img/profile.png" alt="Kishore" />
+      <img className="hero-mobile-avatar" src="/img/profile.webp" alt="Kishore S" width="126" height="126" fetchPriority="high" decoding="async" />
 
       <div className="s1 s1content">
         <div className="orange" />

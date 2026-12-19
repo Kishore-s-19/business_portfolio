@@ -15,8 +15,8 @@ export default function BriceProjects() {
       id: 1,
       title: 'Hershey-Product-site',
       tag: '.Hersheys',
-      im1: '/projects/kishore/hershey.png',
-      im2: '/img/hershey-desktop-ref.png',
+      im1: '/projects/kishore/hershey.webp',
+      im2: '/img/hershey-desktop-ref.webp',
       gradient: 'linear-gradient(rgb(255, 255, 255), #FFE6D5, rgb(255, 255, 255))',
       bgColor: '#FFF7F2',
       links: [
@@ -28,8 +28,8 @@ export default function BriceProjects() {
       id: 2,
       title: 'Portfolio Website',
       tag: '.Portfolio',
-      im1: '/projects/kishore/portfolio.png',
-      im2: '/projects/kishore/portfolio-skills.png',
+      im1: '/projects/kishore/portfolio.webp',
+      im2: '/projects/kishore/portfolio-skills.webp',
       gradient: 'linear-gradient(rgb(255, 255, 255), #EDEDED, rgb(255, 255, 255))',
       bgColor: '#F6F6F6',
       links: [
@@ -41,8 +41,8 @@ export default function BriceProjects() {
       id: 3,
       title: 'Groomup E-commerce Platform',
       tag: '.Groomup',
-      im1: '/projects/kishore/groomup.png',
-      im2: '/projects/kishore/groomup-ui.png',
+      im1: '/projects/kishore/groomup.webp',
+      im2: '/projects/kishore/groomup-ui.webp',
       gradient: 'linear-gradient(rgb(255, 255, 255), #f7bac6, rgb(255, 255, 255))',
       bgColor: '#FFF5F7',
       links: [
@@ -54,8 +54,8 @@ export default function BriceProjects() {
       id: 4,
       title: 'MenuAR – QR-Based Augmented Reality Menu',
       tag: '.MenuAR',
-      im1: '/projects/kishore/menuar.png',
-      im2: '/projects/kishore/menuar.png',
+      im1: '/projects/kishore/menuar.webp',
+      im2: '/projects/kishore/menuar.webp',
       gradient: 'linear-gradient(rgb(255, 255, 255), #FFE6C5, rgb(255, 255, 255))',
       bgColor: '#FFF9F0',
       links: [
@@ -111,8 +111,8 @@ export default function BriceProjects() {
               }}
             >
               <div className="img">
-                <img className="im1" src={project.im1} alt={project.title} />
-                <img src={project.im2} alt={project.title} />
+                <img className="im1" src={project.im1} alt={project.title} loading="lazy" decoding="async" />
+                <img src={project.im2} alt={project.title} loading="lazy" decoding="async" />
               </div>
 
               <h4>{project.tag}</h4>
@@ -139,9 +139,7 @@ export default function BriceProjects() {
               stopScroll();
               setPrevCursor((p) => ({ ...p, visible: false }));
             }}
-          >
-            <img src="" alt="" width="40" />
-          </div>
+          />
 
           <div
             id="next"
