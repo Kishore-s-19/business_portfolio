@@ -134,8 +134,8 @@ export const translations = {
           text: '"Very high-end professional encounter with Kishore. Even across different timezones, Kishore has always been proactive and delivered ahead of schedule. Always attentive to product vision, he builds exceptional web software."',
         },
         {
-          name: 'Aravind',
-          role: 'Founder, KovaTech',
+          name: 'Babu',
+          role: 'Founder, Journey Car Rentals',
           text: '"Kishore was attentive and delivered a result on time. The output was top-notch, bringing fresh architecture and intelligent automation to our platform. Highly recommend."',
         },
       ],
@@ -303,8 +303,8 @@ export const translations = {
           text: '"கிஷோருடனான தொழில்முறை அனுபவம் மிகச் சிறப்பாக இருந்தது. நேர வித்தியாசம் இருந்தபோதிலும் எப்போதும் முன்னெச்சரிக்கையுடன் குறித்த நேரத்திற்கு முன்பே வழங்கினார். சிறப்பான வெப் மென்பொருளை உருவாக்குகிறார்."',
         },
         {
-          name: 'அரவிந்த் (Aravind)',
-          role: 'Founder, KovaTech',
+          name: 'பாபு (Babu)',
+          role: 'Founder, Journey Car Rentals',
           text: '"கிஷோர் கவனத்துடன் கேட்டு குறித்த நேரத்தில் சிறந்த முடிவை வழங்கினார். எங்கள் தளத்திற்குப் புதிய வடிவமைப்பையும் அறிவார்ந்த தானியக்கத்தையும் கொண்டு வந்தார். கண்டிப்பாகப் பரிந்துரைக்கிறேன்."',
         },
       ],

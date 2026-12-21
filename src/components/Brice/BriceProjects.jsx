@@ -13,32 +13,6 @@ export default function BriceProjects() {
   const projectsData = [
     {
       id: 1,
-      title: 'Hershey-Product-site',
-      tag: '.Hersheys',
-      im1: '/projects/kishore/hershey.webp',
-      im2: '/img/hershey-desktop-ref.webp',
-      gradient: 'linear-gradient(rgb(255, 255, 255), #FFE6D5, rgb(255, 255, 255))',
-      bgColor: '#FFF7F2',
-      links: [
-        { href: 'https://product-site-hershey.vercel.app/', label: t.projects.liveDemo },
-        { href: 'https://github.com/Kishore-s-19/Product-site_Hershey', label: t.projects.github },
-      ],
-    },
-    {
-      id: 2,
-      title: 'Portfolio Website',
-      tag: '.Portfolio',
-      im1: '/projects/kishore/portfolio.webp',
-      im2: '/projects/kishore/portfolio-skills.webp',
-      gradient: 'linear-gradient(rgb(255, 255, 255), #EDEDED, rgb(255, 255, 255))',
-      bgColor: '#F6F6F6',
-      links: [
-        { href: 'https://kishore-portfolio-beta.vercel.app/', label: t.projects.livePortfolio },
-        { href: 'https://github.com/Kishore-s-19/Portfolio', label: t.projects.github },
-      ],
-    },
-    {
-      id: 3,
       title: 'Groomup E-commerce Platform',
       tag: '.Groomup',
       im1: '/projects/kishore/groomup.webp',
@@ -48,6 +22,31 @@ export default function BriceProjects() {
       links: [
         { href: 'https://groomup-app.vercel.app/', label: t.projects.liveDemo },
         { href: 'https://github.com/Kishore-s-19/GroomupApp', label: t.projects.github },
+      ],
+    },
+    {
+      id: 2,
+      title: 'Journey Car Rentals',
+      tag: '.JourneyCarRentals',
+      im1: '/projects/kishore/journeycarrentals.webp',
+      im2: '/projects/kishore/journeycarrentals-routes.webp',
+      gradient: 'linear-gradient(rgb(255, 255, 255), #D6E6FF, rgb(255, 255, 255))',
+      bgColor: '#F3F7FF',
+      links: [
+        { href: 'https://www.journeycarrentals.in/', label: t.projects.liveDemo },
+      ],
+    },
+    {
+      id: 3,
+      title: 'Hershey-Product-site',
+      tag: '.Hersheys',
+      im1: '/projects/kishore/hershey.webp',
+      im2: '/img/hershey-desktop-ref.webp',
+      gradient: 'linear-gradient(rgb(255, 255, 255), #FFE6D5, rgb(255, 255, 255))',
+      bgColor: '#FFF7F2',
+      links: [
+        { href: 'https://product-site-hershey.vercel.app/', label: t.projects.liveDemo },
+        { href: 'https://github.com/Kishore-s-19/Product-site_Hershey', label: t.projects.github },
       ],
     },
     {
@@ -61,6 +60,19 @@ export default function BriceProjects() {
       links: [
         { href: 'https://menu-ar-tau.vercel.app/restaurant', label: t.projects.liveDemo },
         { href: 'https://github.com/Kishore-s-19/MenuAR', label: t.projects.github },
+      ],
+    },
+    {
+      id: 5,
+      title: 'Portfolio Website',
+      tag: '.Portfolio',
+      im1: '/projects/kishore/portfolio.webp',
+      im2: '/projects/kishore/portfolio-skills.webp',
+      gradient: 'linear-gradient(rgb(255, 255, 255), #EDEDED, rgb(255, 255, 255))',
+      bgColor: '#F6F6F6',
+      links: [
+        { href: 'https://kishore-portfolio-beta.vercel.app/', label: t.projects.livePortfolio },
+        { href: 'https://github.com/Kishore-s-19/Portfolio', label: t.projects.github },
       ],
     },
   ];

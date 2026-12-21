@@ -37,10 +37,12 @@
 #imgprofil {
   margin-top: 6%;
   width: 20vh;
+  height: auto;
   max-width: var(--big);
   border-radius: 50%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
+  object-position: center;
   cursor: pointer;
   transition: transform 200ms ease-in-out;
 }
