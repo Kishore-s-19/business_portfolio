@@ -15,8 +15,8 @@ export default function BriceProjects() {
       id: 1,
       title: 'Groomup E-commerce Platform',
       tag: '.Groomup',
-      im1: '/projects/kishore/groomup.webp',
-      im2: '/projects/kishore/groomup-ui.webp',
+      im1: '/projects/kishore/groomup-v2.webp',
+      im2: '/projects/kishore/groomup-ui-v2.webp',
       gradient: 'linear-gradient(rgb(255, 255, 255), #f7bac6, rgb(255, 255, 255))',
       bgColor: '#FFF5F7',
       links: [
